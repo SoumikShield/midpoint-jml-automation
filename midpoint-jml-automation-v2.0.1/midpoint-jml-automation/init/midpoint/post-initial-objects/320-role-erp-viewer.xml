@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="04c34109-8a5c-4458-a7df-7448d39c1801"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3">
+    <name>ERP: erp_viewer</name>
+    <description>Read-only access to invoices and payments in the Finance ERP.</description>
+    <displayName>ERP: Viewer</displayName>
+    <assignment>
+        <!-- Application Role archetype (classification only) -->
+        <targetRef oid="67f5d4ac-7fe2-4647-ab25-1e60c87eac15" type="ArchetypeType"/>
+    </assignment>
+    <assignment>
+        <!-- The ERP supports one application role per account: not together with "ERP: AP Clerk" -->
+        <policyRule>
+            <name>erp-one-role-per-user-vs-ap-clerk</name>
+            <policyConstraints>
+                <exclusion>
+                    <targetRef oid="19a4a810-93c6-4762-bdf1-56cba5e7ffec" type="RoleType"/>
+                </exclusion>
+            </policyConstraints>
+            <policyActions>
+                <enforcement/>
+            </policyActions>
+        </policyRule>
+    </assignment>
+    <assignment>
+        <!-- The ERP supports one application role per account: not together with "ERP: Payment Approver" -->
+        <policyRule>
+            <name>erp-one-role-per-user-vs-payment-approver</name>
+            <policyConstraints>
+                <exclusion>
+                    <targetRef oid="98c742d8-5132-4a6e-aba9-c054ec4e42b7" type="RoleType"/>
+                </exclusion>
+            </policyConstraints>
+            <policyActions>
+                <enforcement/>
+            </policyActions>
+        </policyRule>
+    </assignment>
+    <inducement>
+        <description>ERP account with app_role = erp_viewer (the ERP database GRANTs the matching PostgreSQL role)</description>
+        <construction>
+            <resourceRef oid="65c32387-fcc5-4927-b2db-911036ff3716" type="ResourceType"/>
+            <kind>account</kind>
+            <intent>default</intent>
+            <attribute>
+                <ref>ri:app_role</ref>
+                <outbound>
+                    <name>app-role-erp-viewer</name>
+                    <strength>strong</strength>
+                    <expression>
+                        <value>erp_viewer</value>
+                    </expression>
+                </outbound>
+            </attribute>
+        </construction>
+    </inducement>
+    <identifier>erp_viewer</identifier>
+    <requestable>true</requestable>
+    <riskLevel>medium</riskLevel>
+</role>

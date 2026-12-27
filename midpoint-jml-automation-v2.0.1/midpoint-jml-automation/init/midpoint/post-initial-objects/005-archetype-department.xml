@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Department org units. HR department codes map to Org identifiers. -->
+<archetype oid="9da61822-9883-5bd2-957a-91e6406f6fe4" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Department</name>
+    <description>Organisational department. Members receive the department's birthright access via inducements.</description>
+    <archetypePolicy>
+        <display>
+            <label>Department</label>
+            <pluralLabel>Departments</pluralLabel>
+            <icon>
+                <cssClass>fa fa-building</cssClass>
+                <color>#455a64</color>
+            </icon>
+        </display>
+    </archetypePolicy>
+    <assignment>
+        <assignmentRelation>
+            <holderType>OrgType</holderType>
+        </assignmentRelation>
+    </assignment>
+    <archetypeType>structural</archetypeType>
+</archetype>

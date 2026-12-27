@@ -1,0 +1,151 @@
+{
+  "realm": "globaltech",
+  "displayName": "GlobalTech Solutions",
+  "enabled": true,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "bruteForceProtected": true,
+  "sslRequired": "external",
+  "roles": {
+    "realm": [
+      {
+        "name": "jira-user",
+        "description": "Jira / Confluence: standard user"
+      },
+      {
+        "name": "crm-user",
+        "description": "CRM: sales representative access"
+      },
+      {
+        "name": "crm-manager",
+        "description": "CRM: pipeline and forecast management"
+      },
+      {
+        "name": "hris-user",
+        "description": "HRIS: HR business partner access to employee records"
+      },
+      {
+        "name": "hris-admin",
+        "description": "HRIS: administrator (privileged, approval required)"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "midpoint-provisioner",
+      "name": "midPoint provisioning connector",
+      "description": "Service account used by midPoint (client credentials). Least privilege: user and role-mapping administration in this realm only.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KC_MIDPOINT_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "jira",
+      "name": "Jira / Confluence",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8201/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "description": "Jira / Confluence (SSO-protected application, demo client)"
+    },
+    {
+      "clientId": "crm",
+      "name": "CRM",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8202/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "description": "CRM (SSO-protected application, demo client)"
+    },
+    {
+      "clientId": "hris",
+      "name": "HRIS",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8203/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "description": "HRIS (SSO-protected application, demo client)"
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-midpoint-provisioner",
+      "enabled": true,
+      "serviceAccountClientId": "midpoint-provisioner",
+      "clientRoles": {
+        "realm-management": [
+          "view-users",
+          "query-users",
+          "manage-users",
+          "query-groups",
+          "view-realm"
+        ]
+      }
+    },
+    {
+      "username": "tbecker",
+      "enabled": true,
+      "email": "tom.becker@globaltech.example",
+      "firstName": "Tom",
+      "lastName": "Becker",
+      "emailVerified": true,
+      "realmRoles": [
+        "crm-user",
+        "hris-admin"
+      ],
+      "attributes": {},
+      "requiredActions": []
+    },
+    {
+      "username": "contractor.legacy",
+      "enabled": true,
+      "email": "legacy.contractor@partner.example",
+      "firstName": "Legacy",
+      "lastName": "Contractor",
+      "emailVerified": true,
+      "realmRoles": [
+        "crm-user"
+      ]
+    },
+    {
+      "username": "test.admin",
+      "enabled": true,
+      "email": "test.admin@globaltech.example",
+      "firstName": "Test",
+      "lastName": "Admin",
+      "emailVerified": true,
+      "realmRoles": [
+        "hris-admin"
+      ]
+    }
+  ]
+}

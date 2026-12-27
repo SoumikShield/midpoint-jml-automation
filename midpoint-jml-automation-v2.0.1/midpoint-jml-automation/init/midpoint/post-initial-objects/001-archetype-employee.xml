@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Auxiliary archetype assigned from HR worker_type=employee. Carries the employee birthright. -->
+<archetype oid="ee0fc78c-152f-5b07-b065-067ff16f898d" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Employee</name>
+    <description>Permanent employee. Birthright: directory account + all-staff group, SSO account.</description>
+    <identifier>employee</identifier>
+    <archetypePolicy>
+        <display>
+            <label>Employee</label>
+            <pluralLabel>Employees</pluralLabel>
+            <icon>
+                <cssClass>fa fa-user</cssClass>
+                <color>#2e7d32</color>
+            </icon>
+        </display>
+    </archetypePolicy>
+    <assignment>
+        <assignmentRelation>
+            <holderType>UserType</holderType>
+        </assignmentRelation>
+    </assignment>
+    <inducement>
+        <description>Birthright: all-staff group (implies the directory account)</description>
+        <targetRef oid="23935217-b7d5-5216-9941-c072a3018afa" type="RoleType"/>
+    </inducement>
+    <inducement>
+        <description>Birthright: single sign-on account in Keycloak</description>
+        <targetRef oid="e6a6e5c4-56c2-4f9c-9c13-8955dfdc54d7" type="RoleType"/>
+    </inducement>
+    <archetypeType>auxiliary</archetypeType>
+</archetype>

@@ -1,0 +1,2 @@
+generated_at,source,hr_feed,identities,accounts,notes
+2026-12-19T00:00:00Z,simulated,05-return-from-leave.csv,277,565,SIMULATED from the HR scenarios and the role model (tools/reporting.py simulate). Same schema as a live export; use it to design the dashboard before running the lab.

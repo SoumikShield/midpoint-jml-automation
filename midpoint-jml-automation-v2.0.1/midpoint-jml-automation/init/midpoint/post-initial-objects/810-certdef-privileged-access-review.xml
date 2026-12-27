@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<accessCertificationDefinition oid="640ae5e1-82c9-56b1-a532-1816e3b14376"
+                               xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+      xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <name>Privileged access review</name>
+    <description>
+        Short-cycle review of requested access to high and critical risk roles (riskLevel high/critical),
+        e.g. Production DB admin, HRIS administrator or ERP roles granted outside a worker's job. Stage 1: line manager.
+        Stage 2: security officer. Any deny revokes.
+    </description>
+    <handlerUri>http://midpoint.evolveum.com/xml/ns/public/certification/handlers-3#direct-assignment</handlerUri>
+    <scopeDefinition xsi:type="AccessCertificationAssignmentReviewScopeType">
+        <objectType>UserType</objectType>
+        <searchFilter>
+            <q:text>archetypeRef matches (oid = "bfc49341-3772-5db7-9f71-d6ed7c6ab520")</q:text>
+        </searchFilter>
+        <itemSelectionExpression>
+            <script>
+                <code>
+                    if (assignment.subtype?.any { it.startsWith('hr-') }) { return false }  // birthright
+                    def role = midpoint.resolveReferenceIfExists(assignment.targetRef)
+                    return role != null &amp;&amp; role.riskLevel in ['high', 'critical']
+                </code>
+            </script>
+        </itemSelectionExpression>
+        <includeAssignments>true</includeAssignments>
+        <includeInducements>false</includeInducements>
+        <includeRoles>true</includeRoles>
+        <includeOrgs>false</includeOrgs>
+        <includeResources>false</includeResources>
+        <includeServices>false</includeServices>
+        <enabledItemsOnly>true</enabledItemsOnly>
+    </scopeDefinition>
+    <ownerRef oid="5e7c0000-0000-4000-8000-000000000501" type="UserType"/>
+    <remediationDefinition>
+        <style>automated</style>
+    </remediationDefinition>
+    <stageDefinition>
+        <number>1</number>
+        <name>Line manager review</name>
+        <description>Manager confirms business need.</description>
+        <duration>P7D</duration>
+        <notifyOnlyWhenNoDecision>true</notifyOnlyWhenNoDecision>
+        <reviewerSpecification>
+            <useObjectManager>
+                <allowSelf>false</allowSelf>
+            </useObjectManager>
+            <defaultReviewerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+        </reviewerSpecification>
+    </stageDefinition>
+    <stageDefinition>
+        <number>2</number>
+        <name>Security officer review</name>
+        <description>Security confirms risk acceptance.</description>
+        <duration>P7D</duration>
+        <notifyOnlyWhenNoDecision>true</notifyOnlyWhenNoDecision>
+        <reviewerSpecification>
+            <defaultReviewerRef oid="5e7c0000-0000-4000-8000-000000000501" type="UserType"/>
+        </reviewerSpecification>
+    </stageDefinition>
+    <reviewStrategy>
+        <outcomeStrategy>oneDenyDenies</outcomeStrategy>
+    </reviewStrategy>
+</accessCertificationDefinition>

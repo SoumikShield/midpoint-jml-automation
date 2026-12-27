@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<task oid="eb68ee2e-4dcc-5db0-a8c7-b43c3b000ea6"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>HR reconciliation (JML driver)</name>
+    <description>Reads the HR feed and applies joiner / mover / leaver changes. Every 5 minutes.</description>
+    <assignment>
+        <targetRef oid="00000000-0000-0000-0000-000000000501" type="ArchetypeType"/>
+    </assignment>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+    <!-- Imported suspended; tools/mpctl.py bootstrap runs them in the right order, then resumes the schedule -->
+    <executionState>suspended</executionState>
+    <schedule>
+        <recurrence>recurring</recurrence>
+        <interval>300</interval>
+    </schedule>
+    <activity>
+        <work>
+            <reconciliation>
+                <resourceObjects>
+                    <resourceRef oid="27f897e1-cc8f-53a5-8dee-b81bbe337844"/>
+                    <kind>account</kind>
+                    <intent>default</intent>
+                </resourceObjects>
+            </reconciliation>
+        </work>
+    </activity>
+</task>

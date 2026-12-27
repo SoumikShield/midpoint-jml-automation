@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  "LDAP Group" meta-role (archetype for roles).
+
+  Assignment chain:   user =(assignment)=> role =(assignment)=> this archetype
+  * order 1 inducement applies to the ROLE:  the role owns a groupOfNames entry (cn = role identifier)
+  * order 2 inducement applies to the USER:  every holder of the role gets a directory account;
+    the resource's association (associationFromLink) then puts that account into the role's group.
+
+  Result: access is modelled once, as roles. Adding a new LDAP group = creating one role.
+-->
+<archetype oid="9f4f4f3d-e14d-5076-b10b-c87f84a51ccd" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>LDAP Group</name>
+    <description>Role materialised as an OpenLDAP group. Holders of the role become members of the group.</description>
+    <archetypePolicy>
+        <display>
+            <label>LDAP group role</label>
+            <pluralLabel>LDAP group roles</pluralLabel>
+            <icon>
+                <cssClass>fa fa-users</cssClass>
+                <color>#6a1b9a</color>
+            </icon>
+        </display>
+    </archetypePolicy>
+    <assignment>
+        <assignmentRelation>
+            <holderType>RoleType</holderType>
+        </assignmentRelation>
+    </assignment>
+    <inducement>
+        <description>Order 1: the role itself is projected as an LDAP group</description>
+        <construction>
+            <resourceRef oid="58fc0e13-d326-581c-8dfd-ea1266e24a19" type="ResourceType"/>
+            <kind>entitlement</kind>
+            <intent>ldapgroup</intent>
+        </construction>
+        <focusType>RoleType</focusType>
+    </inducement>
+    <inducement>
+        <description>Order 2: users holding the role get a directory account (membership via association)</description>
+        <construction>
+            <resourceRef oid="58fc0e13-d326-581c-8dfd-ea1266e24a19" type="ResourceType"/>
+            <kind>account</kind>
+            <intent>default</intent>
+        </construction>
+        <order>2</order>
+        <focusType>UserType</focusType>
+    </inducement>
+    <archetypeType>structural</archetypeType>
+</archetype>

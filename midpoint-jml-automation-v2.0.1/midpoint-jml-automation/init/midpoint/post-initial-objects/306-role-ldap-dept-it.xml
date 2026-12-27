@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="03515808-753a-565d-9980-b4f0619e17aa"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>LDAP: dept-it</name>
+    <description>Department birthright for IT.</description>
+    <displayName>Department: IT</displayName>
+    <assignment>
+        <!-- LDAP Group archetype: this role is materialised as cn=dept-it,ou=groups -->
+        <targetRef oid="9f4f4f3d-e14d-5076-b10b-c87f84a51ccd" type="ArchetypeType"/>
+    </assignment>
+    <identifier>dept-it</identifier>
+    <requestable>false</requestable>
+    <riskLevel>low</riskLevel>
+</role>

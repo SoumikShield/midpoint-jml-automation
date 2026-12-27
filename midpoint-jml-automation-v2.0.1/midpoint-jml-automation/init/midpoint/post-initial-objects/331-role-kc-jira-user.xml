@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="0a04bce7-4664-414d-8bdb-8989d8f99178"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3">
+    <name>Keycloak: jira-user</name>
+    <description>Issue tracker and wiki access through SSO.</description>
+    <displayName>Jira: User</displayName>
+    <assignment>
+        <!-- Application Role archetype (classification only) -->
+        <targetRef oid="67f5d4ac-7fe2-4647-ab25-1e60c87eac15" type="ArchetypeType"/>
+    </assignment>
+    <inducement>
+        <description>SSO account with realm role jira-user</description>
+        <construction>
+            <resourceRef oid="b4b98dcf-ce46-4405-ba33-176e483ca057" type="ResourceType"/>
+            <kind>account</kind>
+            <intent>default</intent>
+            <attribute>
+                <ref>ri:realmRoles</ref>
+                <outbound>
+                    <name>realm-role-jira-user</name>
+                    <strength>strong</strength>
+                    <expression>
+                        <value>jira-user</value>
+                    </expression>
+                </outbound>
+            </attribute>
+        </construction>
+    </inducement>
+    <identifier>jira-user</identifier>
+    <requestable>true</requestable>
+    <riskLevel>low</riskLevel>
+</role>

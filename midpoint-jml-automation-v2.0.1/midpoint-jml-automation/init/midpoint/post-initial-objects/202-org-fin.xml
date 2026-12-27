@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org oid="0c5fe5f7-917a-5cb5-8646-654d0d9ed6af"
+     xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Finance</name>
+    <description>Department FIN. HR department code "FIN" maps here.</description>
+    <displayName>Finance</displayName>
+    <assignment>
+        <targetRef oid="9da61822-9883-5bd2-957a-91e6406f6fe4" type="ArchetypeType"/>
+    </assignment>
+    <assignment>
+        <!-- parent: GlobalTech Solutions -->
+        <targetRef oid="b998ff13-8902-5f33-ae93-688d31ee2ee0" type="OrgType"/>
+    </assignment>
+    <inducement>
+        <description>Department birthright for every member</description>
+        <targetRef oid="3ca8293a-5b9a-559d-85c2-a5503addc734" type="RoleType"/>
+    </inducement>
+    <identifier>FIN</identifier>
+</org>

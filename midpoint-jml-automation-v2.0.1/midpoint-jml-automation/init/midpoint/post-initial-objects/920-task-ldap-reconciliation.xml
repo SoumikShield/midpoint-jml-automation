@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<task oid="93c43bab-daf6-5145-aae4-ef19faea33e7"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>LDAP reconciliation (drift and rogue-account control)</name>
+    <description>Compares LDAP with policy: reverts out-of-band group memberships and attribute edits, removes rogue accounts. Every 30 minutes.</description>
+    <assignment>
+        <targetRef oid="00000000-0000-0000-0000-000000000501" type="ArchetypeType"/>
+    </assignment>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+    <!-- Imported suspended; tools/mpctl.py bootstrap runs them in the right order, then resumes the schedule -->
+    <executionState>suspended</executionState>
+    <schedule>
+        <recurrence>recurring</recurrence>
+        <interval>1800</interval>
+    </schedule>
+    <activity>
+        <work>
+            <reconciliation>
+                <resourceObjects>
+                    <resourceRef oid="58fc0e13-d326-581c-8dfd-ea1266e24a19"/>
+                    <kind>account</kind>
+                    <intent>default</intent>
+                </resourceObjects>
+            </reconciliation>
+        </work>
+    </activity>
+</task>

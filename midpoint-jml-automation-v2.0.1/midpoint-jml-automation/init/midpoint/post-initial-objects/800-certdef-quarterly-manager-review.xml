@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<accessCertificationDefinition oid="afcfad3b-2f47-5b2e-a62b-b727d9e80a9c"
+                               xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+      xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <name>Quarterly manager access review</name>
+    <description>
+        Every role a worker holds beyond their HR birthright (i.e. requested access) is reviewed by the
+        worker's direct line manager (manager of the worker's team Org, from HR manager_id). Revoked items are removed automatically.
+        Workers without a resolvable manager fall back to the administrator.
+    </description>
+    <handlerUri>http://midpoint.evolveum.com/xml/ns/public/certification/handlers-3#direct-assignment</handlerUri>
+    <scopeDefinition xsi:type="AccessCertificationAssignmentReviewScopeType">
+        <objectType>UserType</objectType>
+        <searchFilter>
+            <q:text>archetypeRef matches (oid = "bfc49341-3772-5db7-9f71-d6ed7c6ab520")</q:text>
+        </searchFilter>
+        <itemSelectionExpression>
+            <script>
+                <code>
+                    // Review requested access only. Birthright (HR-derived, subtype hr-*) is
+                    // governed at the source: revoking it here would be re-granted by HR recon.
+                    !(assignment.subtype?.any { it.startsWith('hr-') } ?: false)
+                </code>
+            </script>
+        </itemSelectionExpression>
+        <includeAssignments>true</includeAssignments>
+        <includeInducements>false</includeInducements>
+        <includeRoles>true</includeRoles>
+        <includeOrgs>false</includeOrgs>
+        <includeResources>false</includeResources>
+        <includeServices>false</includeServices>
+        <enabledItemsOnly>true</enabledItemsOnly>
+    </scopeDefinition>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+    <remediationDefinition>
+        <style>automated</style>
+    </remediationDefinition>
+    <stageDefinition>
+        <number>1</number>
+        <name>Line manager review</name>
+        <description>Managers confirm each role their reports hold is still needed.</description>
+        <duration>P14D</duration>
+        <notifyOnlyWhenNoDecision>true</notifyOnlyWhenNoDecision>
+        <reviewerSpecification>
+            <useObjectManager>
+                <allowSelf>false</allowSelf>
+            </useObjectManager>
+            <defaultReviewerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+        </reviewerSpecification>
+    </stageDefinition>
+    <reviewStrategy>
+        <outcomeStrategy>oneDenyDenies</outcomeStrategy>
+    </reviewStrategy>
+</accessCertificationDefinition>

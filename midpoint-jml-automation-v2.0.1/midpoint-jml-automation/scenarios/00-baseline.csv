@@ -1,0 +1,276 @@
+employee_id,first_name,last_name,department,job_code,job_title,worker_type,manager_id,manager_flag,location,hire_date,end_date,status
+1001,Priya,Sharma,ENG,SWE,Software Engineer,employee,1002,N,Bengaluru,2021-04-12,,active
+1002,Daniel,Okafor,ENG,SRE,Site Reliability Engineer,employee,1013,Y,London,2018-09-03,,active
+1003,Mei,Tanaka,FIN,ACC,Accountant,employee,1004,N,Singapore,2020-02-17,,active
+1004,Lucas,Moreau,FIN,FINMGR,Finance Manager,employee,1014,Y,London,2016-06-01,,active
+1005,Aisha,Rahman,HR,HRBP,HR Business Partner,employee,1015,Y,London,2019-01-07,,active
+1006,Tom,Becker,SALES,SALES,Sales Representative,employee,1016,Y,Berlin,2017-11-20,,active
+1007,Sofia,Rossi,SALES,SALES,Sales Representative,employee,1006,N,Berlin,2022-05-09,,active
+1008,Arjun,Mehta,IT,ITSUP,IT Support Engineer,employee,1017,Y,Bengaluru,2019-08-26,,active
+1009,Elena,Petrova,ENG,SWE,Software Engineer,contractor,1002,N,Berlin,2025-03-03,,active
+1010,James,Wilson,ENG,SWE,Software Engineer,employee,1002,N,New York,2023-01-16,,active
+1013,Rohan,Kowalski,ENG,DIR,Department Director,employee,,Y,Berlin,2019-12-05,,active
+1014,Naveen,Kaur,FIN,DIR,Department Director,employee,,Y,London,2015-12-31,,active
+1015,Divya,Larsen,HR,DIR,Department Director,employee,,Y,London,2019-02-20,,active
+1016,Mohammed,Pandey,SALES,DIR,Department Director,employee,,Y,Singapore,2015-04-02,,active
+1017,Isabel,Nowak,IT,DIR,Department Director,employee,,Y,Bengaluru,2018-05-11,,active
+1018,Hamza,Gomez,ENG,ENGMGR,Engineering Manager,employee,1013,Y,London,2022-05-16,,active
+1019,Ibrahim,Kumar,ENG,ENGMGR,Engineering Manager,employee,1013,Y,New York,2016-08-10,,active
+1020,Meera,Ghosh,ENG,ENGMGR,Engineering Manager,employee,1013,Y,Berlin,2019-04-21,,active
+1021,Antonio,Shah,ENG,ENGMGR,Engineering Manager,employee,1013,Y,Bengaluru,2014-01-28,,active
+1022,Leon,Park,ENG,ENGMGR,Engineering Manager,employee,1013,Y,New York,2016-03-09,,active
+1023,Kenji,Molina,ENG,SWE,Software Engineer,employee,1002,N,London,2015-10-19,,active
+1024,Pedro,Romano,ENG,SRE,Site Reliability Engineer,employee,1018,N,Bengaluru,2022-02-04,,active
+1025,Andrei,Bauer,ENG,SWE,Software Engineer,employee,1019,N,Bengaluru,2014-11-08,,active
+1026,Alejandro,Martin,ENG,SWE,Software Engineer,contractor,1020,N,New York,2026-09-01,,active
+1027,Yusuf,Hussain,ENG,SWE,Software Engineer,employee,1021,N,New York,2014-04-30,,active
+1028,Kofi,Castro,ENG,SRE,Site Reliability Engineer,employee,1022,N,Bengaluru,2014-12-24,,active
+1029,Nikhil,Lee,ENG,SWE,Software Engineer,contractor,1002,N,New York,2026-01-29,,active
+1030,Luca,Rao,ENG,SWE,Software Engineer,employee,1018,N,Bengaluru,2020-12-03,,active
+1031,Simone,Torres,ENG,SWE,Software Engineer,employee,1019,N,New York,2022-04-17,,active
+1032,Lina,Bauer,ENG,SRE,Site Reliability Engineer,employee,1020,N,New York,2024-10-29,,active
+1033,Wei,Fujita,ENG,SRE,Site Reliability Engineer,employee,1021,N,Berlin,2019-07-15,,active
+1034,Ivan,Fernandes,ENG,SWE,Software Engineer,employee,1022,N,Bengaluru,2020-05-28,,active
+1035,Aarav,Yamamoto,ENG,SWE,Software Engineer,employee,1002,N,Bengaluru,2019-12-28,,active
+1036,Shreya,Nowak,ENG,SWE,Software Engineer,employee,1018,N,Bengaluru,2018-07-04,,active
+1037,Mohammed,Dubois,ENG,SWE,Software Engineer,employee,1019,N,London,2018-08-20,,active
+1038,Samuel,Nair,ENG,SWE,Software Engineer,contractor,1020,N,Bengaluru,2026-06-09,,leave
+1039,Rahul,Gallo,ENG,SWE,Software Engineer,employee,1021,N,Bengaluru,2025-04-03,,active
+1040,Ayumi,Mukherjee,ENG,SWE,Software Engineer,employee,1022,N,Bengaluru,2024-12-16,,active
+1041,Jia,Fernandes,ENG,SWE,Software Engineer,employee,1002,N,Bengaluru,2020-08-11,,active
+1042,Ibrahim,Andersen,ENG,SRE,Site Reliability Engineer,employee,1018,N,New York,2025-03-12,,active
+1043,Ishaan,Lee,ENG,SWE,Software Engineer,employee,1019,N,New York,2014-05-31,2014-12-16,terminated
+1044,Sneha,Walsh,ENG,SWE,Software Engineer,employee,1020,N,Bengaluru,2019-09-28,,active
+1045,Bilal,Quinn,ENG,SWE,Software Engineer,employee,1021,N,London,2020-03-31,,active
+1046,Divya,Alvarez,ENG,SWE,Software Engineer,employee,1022,N,Bengaluru,2026-02-14,,active
+1047,Olga,Adeyemi,ENG,SRE,Site Reliability Engineer,employee,1002,N,Singapore,2020-01-18,,active
+1048,Tanvi,Kruger,ENG,SWE,Software Engineer,employee,1018,N,Singapore,2021-11-04,2024-03-07,terminated
+1049,Felix,Lee,ENG,SWE,Software Engineer,employee,1019,N,New York,2025-11-22,,active
+1050,Karan,Kowalski,ENG,SWE,Software Engineer,employee,1020,N,New York,2020-09-16,,active
+1051,Sven,Horvat,ENG,SWE,Software Engineer,employee,1021,N,Bengaluru,2016-01-10,,active
+1052,Kenji,Bianchi,ENG,SWE,Software Engineer,contractor,1022,N,London,2026-02-06,2026-11-27,terminated
+1053,Wei,Menon,ENG,SWE,Software Engineer,employee,1002,N,Berlin,2019-06-28,,active
+1054,Maria,Zielinski,ENG,SWE,Software Engineer,employee,1018,N,Bengaluru,2019-05-30,,active
+1055,Ahmed,Kapoor,ENG,SRE,Site Reliability Engineer,employee,1019,N,London,2023-06-09,,active
+1056,Maya,Garcia,ENG,SWE,Software Engineer,employee,1020,N,Berlin,2014-01-30,,active
+1057,Valentina,Eze,ENG,SWE,Software Engineer,employee,1021,N,London,2023-11-07,,active
+1058,Clara,Gupta,ENG,SWE,Software Engineer,employee,1022,N,Bengaluru,2025-02-17,,active
+1059,Paolo,Wong,ENG,SWE,Software Engineer,employee,1002,N,New York,2024-10-18,,active
+1060,Laila,Hansen,ENG,SRE,Site Reliability Engineer,employee,1018,N,London,2017-11-05,,active
+1061,Naveen,Chandra,ENG,SWE,Software Engineer,employee,1019,N,Bengaluru,2021-08-29,2023-12-15,terminated
+1062,Olga,Klein,ENG,SWE,Software Engineer,employee,1020,N,New York,2026-08-05,,leave
+1063,Maya,Ogunleye,ENG,SWE,Software Engineer,employee,1021,N,New York,2018-11-03,,active
+1064,Riya,Araujo,ENG,SWE,Software Engineer,employee,1022,N,Bengaluru,2017-01-05,,active
+1065,Dmitri,Chatterjee,ENG,SRE,Site Reliability Engineer,contractor,1002,N,Singapore,2024-06-20,,active
+1066,Benjamin,Chandra,ENG,SWE,Software Engineer,employee,1018,N,Bengaluru,2014-01-12,,active
+1067,Riya,Pandey,ENG,SWE,Software Engineer,employee,1019,N,Bengaluru,2026-03-06,2026-11-27,terminated
+1068,Carlos,Silva,ENG,SWE,Software Engineer,contractor,1020,N,Berlin,2024-09-18,,active
+1069,Vikram,Fontaine,ENG,SWE,Software Engineer,employee,1021,N,New York,2023-07-31,,active
+1070,Jia,Araujo,ENG,SWE,Software Engineer,contractor,1022,N,Bengaluru,2024-06-21,,active
+1071,Hannah,Quinn,ENG,SRE,Site Reliability Engineer,employee,1002,N,New York,2019-04-01,,active
+1072,Chen,Molina,ENG,SWE,Software Engineer,employee,1018,N,Bengaluru,2019-04-15,,active
+1073,Zoe,Nguyen,ENG,SWE,Software Engineer,employee,1019,N,Bengaluru,2017-01-22,,active
+1074,Zainab,Quinn,ENG,SWE,Software Engineer,employee,1020,N,New York,2018-07-03,,active
+1075,Mohammed,Kruger,ENG,SRE,Site Reliability Engineer,employee,1021,N,Bengaluru,2018-12-19,,active
+1076,Mohammed,Quinn,ENG,SWE,Software Engineer,employee,1022,N,New York,2024-01-28,,leave
+1077,Clara,Jansen,ENG,SWE,Software Engineer,employee,1002,N,Bengaluru,2018-07-18,,active
+1078,Ananya,Nowak,ENG,SWE,Software Engineer,employee,1018,N,New York,2015-11-22,,active
+1079,Maria,Larsen,ENG,SRE,Site Reliability Engineer,employee,1019,N,Bengaluru,2016-08-28,,active
+1080,Ines,Suzuki,ENG,SWE,Software Engineer,employee,1020,N,New York,2018-04-03,2018-09-14,terminated
+1081,Maria,Bajwa,ENG,SWE,Software Engineer,employee,1021,N,New York,2014-02-09,,active
+1082,Amara,Yadav,ENG,SRE,Site Reliability Engineer,employee,1022,N,Bengaluru,2019-09-27,,active
+1083,Isabel,Saito,ENG,SRE,Site Reliability Engineer,employee,1002,N,Singapore,2025-07-30,,active
+1084,Hannah,Romano,ENG,SWE,Software Engineer,employee,1018,N,Berlin,2021-03-13,,active
+1085,Abigail,Silva,ENG,SWE,Software Engineer,employee,1019,N,New York,2026-09-09,,active
+1086,Meera,Wagner,ENG,SRE,Site Reliability Engineer,employee,1020,N,Berlin,2021-06-26,,active
+1087,Oliver,Sen,ENG,SWE,Software Engineer,contractor,1021,N,London,2026-09-28,,active
+1088,Nikhil,Mukherjee,ENG,SWE,Software Engineer,employee,1022,N,New York,2026-07-27,,active
+1089,Sara,Park,ENG,SRE,Site Reliability Engineer,employee,1002,N,London,2014-03-30,,active
+1090,Sven,Lindqvist,ENG,SWE,Software Engineer,employee,1018,N,Bengaluru,2025-10-26,,active
+1091,Chiara,Zimmermann,ENG,SWE,Software Engineer,employee,1019,N,Singapore,2019-03-10,,active
+1092,Camila,Bajwa,ENG,SWE,Software Engineer,employee,1020,N,Bengaluru,2016-05-14,,active
+1093,Adebayo,Pereira,ENG,SRE,Site Reliability Engineer,employee,1021,N,Berlin,2022-06-13,,active
+1094,Zoe,Yadav,ENG,SWE,Software Engineer,employee,1022,N,Bengaluru,2025-08-06,,active
+1095,Gabriel,Malik,ENG,SWE,Software Engineer,employee,1002,N,Berlin,2020-06-21,,active
+1096,Shreya,Kim,ENG,SRE,Site Reliability Engineer,employee,1018,N,London,2017-05-03,,active
+1097,Aarav,Horvat,ENG,SWE,Software Engineer,employee,1019,N,London,2026-04-18,,active
+1098,Lina,Muller,ENG,SWE,Software Engineer,contractor,1020,N,Berlin,2024-02-08,,active
+1099,Ibrahim,Santos,ENG,SRE,Site Reliability Engineer,employee,1021,N,Bengaluru,2019-06-18,,active
+1100,Antonio,Acharya,ENG,SWE,Software Engineer,employee,1022,N,Berlin,2015-02-13,,active
+1101,Haruto,Abe,ENG,SWE,Software Engineer,employee,1002,N,Bengaluru,2023-03-26,,active
+1102,Haruto,Kim,ENG,SRE,Site Reliability Engineer,employee,1018,N,Bengaluru,2024-06-24,,active
+1103,Zoe,Hansen,ENG,SWE,Software Engineer,contractor,1019,N,Bengaluru,2025-02-06,,active
+1104,Kenji,Acharya,ENG,SWE,Software Engineer,employee,1020,N,New York,2020-04-06,2021-11-09,terminated
+1105,Jia,Saito,ENG,SRE,Site Reliability Engineer,employee,1021,N,London,2021-10-06,,active
+1106,Hamza,Kruger,ENG,SRE,Site Reliability Engineer,employee,1022,N,Bengaluru,2026-03-03,,active
+1107,Ananya,Owusu,ENG,SRE,Site Reliability Engineer,employee,1002,N,Berlin,2016-02-28,,active
+1108,Meera,Fischer,ENG,SWE,Software Engineer,contractor,1018,N,New York,2025-07-18,,active
+1109,Jonas,Chandra,ENG,SWE,Software Engineer,employee,1019,N,Bengaluru,2014-08-22,,leave
+1110,Alejandro,Chatterjee,ENG,SWE,Software Engineer,employee,1020,N,Bengaluru,2020-05-02,,active
+1111,Fatima,Muller,ENG,SWE,Software Engineer,employee,1021,N,London,2019-04-26,,active
+1112,Amara,Brennan,ENG,SWE,Software Engineer,contractor,1022,N,Singapore,2025-10-07,,active
+1113,Nadia,Morales,FIN,FINMGR,Finance Manager,employee,1014,Y,London,2022-08-09,,active
+1114,Karan,Obi,FIN,FINMGR,Finance Manager,employee,1014,Y,Berlin,2016-09-05,,active
+1115,Divya,Pillai,FIN,FINANL,Financial Analyst,employee,1004,N,London,2023-09-03,,active
+1116,Ibrahim,Reyes,FIN,FINANL,Financial Analyst,employee,1113,N,Bengaluru,2018-09-11,,active
+1117,Amara,Khan,FIN,ACC,Accountant,employee,1114,N,New York,2020-05-06,,active
+1118,Ahmed,Romano,FIN,ACC,Accountant,employee,1004,N,Berlin,2023-07-21,,active
+1119,Zainab,Costa,FIN,ACC,Accountant,employee,1113,N,Bengaluru,2019-09-18,,active
+1120,Hana,Bauer,FIN,FINANL,Financial Analyst,employee,1114,N,Singapore,2024-04-25,,active
+1121,Ivan,Popescu,FIN,ACC,Accountant,employee,1004,N,New York,2023-09-08,,active
+1122,Andrei,Pillai,FIN,FINANL,Financial Analyst,employee,1113,N,Singapore,2017-09-09,,active
+1123,Ayumi,Hoffmann,FIN,ACC,Accountant,employee,1114,N,Bengaluru,2020-04-23,,active
+1124,Andrei,Bajwa,FIN,ACC,Accountant,employee,1004,N,Berlin,2020-07-19,,active
+1125,Shreya,Hashimoto,FIN,ACC,Accountant,employee,1113,N,New York,2022-11-27,,active
+1126,Yusuf,Malik,FIN,FINANL,Financial Analyst,employee,1114,N,Bengaluru,2022-09-29,,active
+1127,Wei,Ricci,FIN,ACC,Accountant,employee,1004,N,New York,2015-07-28,,active
+1128,Pedro,Reddy,FIN,FINANL,Financial Analyst,employee,1113,N,Bengaluru,2014-11-21,,active
+1129,Alejandro,Klein,FIN,ACC,Accountant,employee,1114,N,New York,2024-06-23,2026-10-19,terminated
+1130,Alice,Singh,FIN,ACC,Accountant,employee,1004,N,New York,2026-05-17,,active
+1131,Naveen,Reyes,FIN,FINANL,Financial Analyst,employee,1113,N,Bengaluru,2022-04-21,,active
+1132,Leon,Shah,FIN,FINANL,Financial Analyst,employee,1114,N,Singapore,2025-02-16,,active
+1133,Ishaan,Martin,FIN,ACC,Accountant,employee,1004,N,Bengaluru,2022-12-28,,active
+1134,Kofi,Romano,FIN,FINANL,Financial Analyst,employee,1113,N,Bengaluru,2026-01-26,,active
+1135,Ahmed,Walsh,FIN,ACC,Accountant,employee,1114,N,London,2018-08-31,,active
+1136,Leon,Kapoor,FIN,ACC,Accountant,employee,1004,N,New York,2018-03-09,,active
+1137,Aarav,Fontaine,FIN,FINANL,Financial Analyst,employee,1113,N,London,2023-10-31,,active
+1138,Amara,Ortiz,FIN,ACC,Accountant,employee,1114,N,Bengaluru,2017-03-28,,active
+1139,Jonas,Kumar,FIN,ACC,Accountant,employee,1004,N,Bengaluru,2025-12-11,,active
+1140,Ananya,Zielinski,FIN,FINANL,Financial Analyst,employee,1113,N,New York,2021-06-08,,active
+1141,Emily,Weber,FIN,ACC,Accountant,employee,1114,N,New York,2015-04-16,,active
+1142,Emma,Owusu,FIN,ACC,Accountant,employee,1004,N,London,2019-05-13,,active
+1143,Ayumi,Kaur,FIN,FINANL,Financial Analyst,employee,1113,N,Bengaluru,2019-06-07,,active
+1144,Zainab,Owusu,FIN,ACC,Accountant,employee,1114,N,London,2026-04-03,,active
+1145,Riya,Park,FIN,FINANL,Financial Analyst,employee,1004,N,London,2022-10-20,,active
+1146,Simone,Ghosh,FIN,ACC,Accountant,employee,1113,N,Bengaluru,2021-09-03,,active
+1147,Diego,Olsen,FIN,ACC,Accountant,employee,1114,N,New York,2016-06-26,,active
+1148,Zainab,Tran,FIN,FINANL,Financial Analyst,employee,1004,N,Bengaluru,2025-08-23,,active
+1149,Hannah,Nowak,FIN,FINANL,Financial Analyst,employee,1113,N,London,2016-06-02,,active
+1150,Sneha,Lopez,HR,HRMGR,HR Manager,employee,1015,Y,Singapore,2014-08-26,,active
+1151,Lina,Tran,HR,HRBP,HR Business Partner,employee,1005,N,London,2022-10-29,,active
+1152,Chinedu,Bauer,HR,HRBP,HR Business Partner,employee,1150,N,Bengaluru,2018-07-17,,active
+1153,Anika,Wagner,HR,HRBP,HR Business Partner,employee,1005,N,New York,2024-12-01,,active
+1154,Emily,Pereira,HR,HRBP,HR Business Partner,employee,1150,N,Bengaluru,2024-07-07,,active
+1155,Aditi,Ogunleye,HR,HRBP,HR Business Partner,employee,1005,N,Berlin,2023-08-06,,active
+1156,Ibrahim,Lopez,HR,HRBP,HR Business Partner,employee,1150,N,Bengaluru,2019-06-25,,active
+1157,Kofi,Park,HR,HRBP,HR Business Partner,employee,1005,N,New York,2014-04-23,,active
+1158,Hana,Mukherjee,HR,HRBP,HR Business Partner,employee,1150,N,New York,2014-12-14,,active
+1159,Sven,Ogunleye,HR,HRBP,HR Business Partner,employee,1005,N,Bengaluru,2014-02-28,,active
+1160,Zoe,Pandey,HR,HRBP,HR Business Partner,employee,1150,N,London,2020-01-05,,active
+1161,Maria,Rodrigues,HR,HRBP,HR Business Partner,employee,1005,N,Singapore,2017-09-09,,active
+1162,Sara,Acharya,HR,HRBP,HR Business Partner,employee,1150,N,New York,2021-07-13,,active
+1163,Vikram,Banerjee,HR,HRBP,HR Business Partner,employee,1005,N,Berlin,2018-02-26,,active
+1164,Benjamin,Kruger,HR,HRBP,HR Business Partner,employee,1150,N,New York,2023-03-04,,active
+1165,Ishaan,Pandey,HR,HRBP,HR Business Partner,employee,1005,N,Bengaluru,2016-05-14,2018-12-11,terminated
+1166,Ishaan,Olsen,HR,HRBP,HR Business Partner,employee,1150,N,London,2020-08-28,,active
+1167,Aditi,Lopez,HR,HRBP,HR Business Partner,employee,1005,N,New York,2019-10-21,,active
+1168,Abigail,Jansen,HR,HRBP,HR Business Partner,employee,1150,N,Bengaluru,2021-01-29,,active
+1169,Vikram,Muller,HR,HRBP,HR Business Partner,employee,1005,N,Bengaluru,2020-04-08,,active
+1170,Zoe,Khan,HR,HRBP,HR Business Partner,employee,1150,N,Singapore,2018-08-20,,active
+1171,Ahmed,Reddy,HR,HRBP,HR Business Partner,employee,1005,N,London,2025-09-04,2026-11-27,terminated
+1172,Gabriel,Nakamura,HR,HRBP,HR Business Partner,employee,1150,N,New York,2017-07-17,,active
+1173,Emma,Chandra,SALES,SALESMGR,Sales Manager,employee,1016,Y,Berlin,2018-03-08,,active
+1174,Antonio,Alvarez,SALES,SALESMGR,Sales Manager,employee,1016,Y,Berlin,2016-10-09,,active
+1175,Wei,Bajwa,SALES,SALESMGR,Sales Manager,employee,1016,Y,Singapore,2020-01-06,,active
+1176,Adebayo,Hansen,SALES,SALESMGR,Sales Manager,employee,1016,Y,New York,2017-01-10,,active
+1177,Shreya,Verma,SALES,SALES,Sales Representative,employee,1006,N,New York,2022-04-24,,active
+1178,Maja,Bauer,SALES,SALES,Sales Representative,employee,1173,N,Bengaluru,2025-06-06,,leave
+1179,Emeka,Pandey,SALES,SALES,Sales Representative,employee,1174,N,Bengaluru,2023-05-11,,active
+1180,Laila,Brennan,SALES,SALES,Sales Representative,employee,1175,N,Bengaluru,2025-07-13,,active
+1181,Clara,Menon,SALES,SALES,Sales Representative,employee,1176,N,Bengaluru,2020-05-13,,active
+1182,Mateo,Fujita,SALES,SALES,Sales Representative,employee,1006,N,Berlin,2021-08-09,,active
+1183,Olga,Rodrigues,SALES,SALES,Sales Representative,contractor,1173,N,New York,2026-07-04,,active
+1184,Sebastian,Iyer,SALES,SALES,Sales Representative,employee,1174,N,London,2019-03-16,,active
+1185,Dmitri,Dubois,SALES,SALES,Sales Representative,employee,1175,N,Bengaluru,2026-02-27,,active
+1186,Zoe,Abe,SALES,SALES,Sales Representative,employee,1176,N,Bengaluru,2017-09-29,,active
+1187,Naveen,Adeyemi,SALES,SALES,Sales Representative,employee,1006,N,Berlin,2020-01-16,,active
+1188,Nikhil,Ortiz,SALES,SALES,Sales Representative,employee,1173,N,Singapore,2023-10-29,,active
+1189,Grace,Novak,SALES,SALES,Sales Representative,employee,1174,N,Bengaluru,2021-02-02,,active
+1190,Andrei,Kruger,SALES,SALES,Sales Representative,employee,1175,N,Bengaluru,2015-09-17,,active
+1191,Kenji,Desai,SALES,SALES,Sales Representative,employee,1176,N,Singapore,2021-04-13,,active
+1192,Nikhil,Lopez,SALES,SALES,Sales Representative,contractor,1006,N,London,2026-04-22,2026-11-27,terminated
+1193,Tanvi,Nguyen,SALES,SALES,Sales Representative,contractor,1173,N,Bengaluru,2026-03-12,,active
+1194,Kenji,Yadav,SALES,SALES,Sales Representative,employee,1174,N,Berlin,2022-03-13,2025-02-22,terminated
+1195,Akira,Kim,SALES,SALES,Sales Representative,employee,1175,N,New York,2026-08-04,,active
+1196,Fatima,Nowak,SALES,SALES,Sales Representative,employee,1176,N,New York,2017-10-19,,active
+1197,Sana,Wang,SALES,SALES,Sales Representative,employee,1006,N,Singapore,2019-12-16,,active
+1198,Samuel,Abe,SALES,SALES,Sales Representative,contractor,1173,N,Singapore,2024-10-24,,active
+1199,Zoe,Rao,SALES,SALES,Sales Representative,employee,1174,N,Bengaluru,2024-11-10,,active
+1200,Lina,Horvat,SALES,SALES,Sales Representative,employee,1175,N,Bengaluru,2023-12-06,,active
+1201,Ahmed,Sen,SALES,SALES,Sales Representative,employee,1176,N,London,2019-11-17,2023-03-15,terminated
+1202,Yara,Costa,SALES,SALES,Sales Representative,employee,1006,N,Berlin,2019-10-24,,active
+1203,Tanvi,Bajwa,SALES,SALES,Sales Representative,employee,1173,N,London,2021-05-11,,active
+1204,Karan,Kim,SALES,SALES,Sales Representative,employee,1174,N,Singapore,2018-02-16,,active
+1205,Yusuf,Nowak,SALES,SALES,Sales Representative,employee,1175,N,Bengaluru,2026-09-29,,active
+1206,Chen,Hashimoto,SALES,SALES,Sales Representative,employee,1176,N,New York,2023-07-19,,active
+1207,Emma,Rao,SALES,SALES,Sales Representative,employee,1006,N,Berlin,2020-10-10,,active
+1208,Oliver,Yamamoto,SALES,SALES,Sales Representative,employee,1173,N,Berlin,2022-05-29,,active
+1209,Chiara,Zielinski,SALES,SALES,Sales Representative,employee,1174,N,New York,2015-08-31,,active
+1210,Maria,Reddy,SALES,SALES,Sales Representative,employee,1175,N,Bengaluru,2025-05-08,,active
+1211,Noah,Sen,SALES,SALES,Sales Representative,employee,1176,N,Bengaluru,2026-02-05,,active
+1212,Carlos,Banerjee,SALES,SALES,Sales Representative,contractor,1006,N,Berlin,2025-04-03,,active
+1213,Joao,Torres,SALES,SALES,Sales Representative,employee,1173,N,Bengaluru,2024-11-30,,active
+1214,Laila,Schulz,SALES,SALES,Sales Representative,employee,1174,N,New York,2014-04-10,,active
+1215,Marco,Patel,SALES,SALES,Sales Representative,employee,1175,N,Berlin,2018-02-26,,active
+1216,Sana,Chatterjee,SALES,SALES,Sales Representative,employee,1176,N,New York,2020-08-27,,active
+1217,Hamza,Schmidt,SALES,SALES,Sales Representative,employee,1006,N,Berlin,2025-03-18,2025-08-09,terminated
+1218,Grace,Shah,SALES,SALES,Sales Representative,employee,1173,N,Bengaluru,2023-11-20,,active
+1219,Paolo,Mishra,SALES,SALES,Sales Representative,employee,1174,N,Bengaluru,2015-10-24,,active
+1220,Jia,Bauer,SALES,SALES,Sales Representative,employee,1175,N,Bengaluru,2026-02-16,,active
+1221,Fatima,Schulz,SALES,SALES,Sales Representative,employee,1176,N,New York,2018-09-10,,active
+1222,Sara,Wagner,SALES,SALES,Sales Representative,employee,1006,N,New York,2015-12-29,,active
+1223,Pedro,Joshi,SALES,SALES,Sales Representative,employee,1173,N,London,2019-08-11,,active
+1224,Nadia,Mancini,SALES,SALES,Sales Representative,employee,1174,N,Berlin,2016-06-30,,active
+1225,Maja,Chatterjee,SALES,SALES,Sales Representative,employee,1175,N,Singapore,2018-04-24,,active
+1226,Simone,Klein,SALES,SALES,Sales Representative,employee,1176,N,London,2023-10-07,,active
+1227,Kofi,Wang,SALES,SALES,Sales Representative,employee,1006,N,Bengaluru,2026-02-15,,active
+1228,Gabriel,Kruger,SALES,SALES,Sales Representative,employee,1173,N,Bengaluru,2020-11-22,,active
+1229,Nina,Bajwa,SALES,SALES,Sales Representative,employee,1174,N,Bengaluru,2021-05-21,,active
+1230,Bruno,Alvarez,SALES,SALES,Sales Representative,employee,1175,N,Bengaluru,2022-10-04,,active
+1231,Kenji,Reyes,SALES,SALES,Sales Representative,employee,1176,N,New York,2018-10-09,,active
+1232,Oliver,Shah,SALES,SALES,Sales Representative,employee,1006,N,Berlin,2025-08-19,,active
+1233,Nina,Wong,SALES,SALES,Sales Representative,contractor,1173,N,London,2026-03-11,,active
+1234,Joao,Patel,SALES,SALES,Sales Representative,employee,1174,N,Berlin,2022-10-03,,active
+1235,Maja,Romano,SALES,SALES,Sales Representative,employee,1175,N,Berlin,2026-03-28,,leave
+1236,Pedro,Klein,SALES,SALES,Sales Representative,contractor,1176,N,Bengaluru,2024-07-19,,active
+1237,Akira,Wang,SALES,SALES,Sales Representative,employee,1006,N,London,2021-03-14,,active
+1238,Wei,Silva,SALES,SALES,Sales Representative,employee,1173,N,Singapore,2015-05-14,,active
+1239,Valentina,Nakamura,SALES,SALES,Sales Representative,employee,1174,N,Bengaluru,2024-11-16,,active
+1240,Riya,Kim,IT,SYSADM,Systems Administrator,employee,1017,Y,Berlin,2014-11-03,,active
+1241,Yara,Chatterjee,IT,SYSADM,Systems Administrator,employee,1017,Y,Berlin,2014-11-09,,active
+1242,Bruno,Gupta,IT,SYSADM,Systems Administrator,contractor,1008,N,New York,2026-04-16,,active
+1243,Leon,Yamamoto,IT,ITSUP,IT Support Engineer,employee,1240,N,Singapore,2026-03-15,,active
+1244,Abigail,Agarwal,IT,ITSUP,IT Support Engineer,contractor,1241,N,New York,2024-04-20,,active
+1245,Shreya,Gomez,IT,ITSUP,IT Support Engineer,employee,1008,N,Berlin,2023-03-29,,active
+1246,Ayumi,Torres,IT,SYSADM,Systems Administrator,contractor,1240,N,Berlin,2024-12-12,,active
+1247,Simone,Morales,IT,ITSUP,IT Support Engineer,employee,1241,N,Singapore,2019-12-18,,active
+1248,Farah,Gomez,IT,ITSUP,IT Support Engineer,employee,1008,N,London,2025-03-29,,active
+1249,Ananya,Chopra,IT,SYSADM,Systems Administrator,contractor,1240,N,Berlin,2025-01-28,,active
+1250,Maya,Nakamura,IT,SYSADM,Systems Administrator,employee,1241,N,Bengaluru,2023-09-09,,active
+1251,Vikram,Verma,IT,SYSADM,Systems Administrator,employee,1008,N,Bengaluru,2019-09-11,,active
+1252,Samuel,Hussain,IT,ITSUP,IT Support Engineer,employee,1240,N,Bengaluru,2026-01-17,2026-11-27,terminated
+1253,Clara,Wagner,IT,SYSADM,Systems Administrator,contractor,1241,N,Bengaluru,2025-07-21,,active
+1254,Lina,Bianchi,IT,ITSUP,IT Support Engineer,employee,1008,N,New York,2018-03-28,,active
+1255,Chiara,Chandra,IT,ITSUP,IT Support Engineer,contractor,1240,N,New York,2026-04-18,,active
+1256,Felix,Hansen,IT,ITSUP,IT Support Engineer,employee,1241,N,Bengaluru,2021-10-22,,active
+1257,Adebayo,Garcia,IT,ITSUP,IT Support Engineer,employee,1008,N,Berlin,2022-02-12,,active
+1258,Rahul,Sen,IT,ITSUP,IT Support Engineer,contractor,1240,N,Singapore,2024-12-28,,active
+1259,Akira,Morales,IT,SYSADM,Systems Administrator,contractor,1241,N,Singapore,2026-01-28,,active
+1260,Jonas,Popescu,IT,SYSADM,Systems Administrator,employee,1008,N,Berlin,2022-07-20,,active
+1261,Ishaan,Nakamura,IT,ITSUP,IT Support Engineer,employee,1240,N,Bengaluru,2018-04-24,,active
+1262,Tanvi,Schulz,IT,ITSUP,IT Support Engineer,employee,1241,N,Bengaluru,2016-09-02,,active
+1263,Maja,Thomas,IT,SYSADM,Systems Administrator,contractor,1008,N,Berlin,2024-03-27,,active
+1264,Sakura,Garcia,IT,ITSUP,IT Support Engineer,employee,1240,N,Bengaluru,2014-12-21,,active
+1265,Nadia,Reddy,IT,SYSADM,Systems Administrator,contractor,1241,N,New York,2024-11-11,,active
+1266,Mohammed,Wang,IT,ITSUP,IT Support Engineer,employee,1008,N,Singapore,2014-05-20,,active
+1267,Jia,Horvat,IT,ITSUP,IT Support Engineer,employee,1240,N,New York,2022-03-04,,active
+1268,Pedro,Martin,IT,ITSUP,IT Support Engineer,contractor,1241,N,Bengaluru,2025-04-01,,active
+1269,Hamza,Hansen,IT,ITSUP,IT Support Engineer,employee,1008,N,New York,2023-03-21,,active
+1270,Isabel,Weber,IT,ITSUP,IT Support Engineer,employee,1240,N,Bengaluru,2019-07-31,,active
+1271,Amara,Patel,IT,SYSADM,Systems Administrator,contractor,1241,N,New York,2024-10-28,2025-06-10,terminated
+1272,Camila,Gomez,IT,SYSADM,Systems Administrator,employee,1008,N,Bengaluru,2019-12-05,,active
+1273,Pedro,Dubois,IT,ITSUP,IT Support Engineer,contractor,1240,N,Bengaluru,2024-04-16,,active
+1274,Simone,Araujo,IT,ITSUP,IT Support Engineer,employee,1241,N,Bengaluru,2022-09-21,,active
+1275,Haruto,Agarwal,IT,ITSUP,IT Support Engineer,contractor,1008,N,New York,2024-11-26,,active
+1276,Rahul,Novak,IT,ITSUP,IT Support Engineer,contractor,1240,N,Bengaluru,2026-04-29,,active
+1277,Lina,Sen,IT,SYSADM,Systems Administrator,employee,1241,N,Bengaluru,2023-04-02,,active

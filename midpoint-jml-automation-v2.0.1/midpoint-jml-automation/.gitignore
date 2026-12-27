@@ -1,0 +1,20 @@
+# secrets and generated key material: never commit
+.env
+.env.*
+!.env.example
+certs/
+
+# downloaded connector jars (make connectors)
+connectors/*.jar
+connectors/*.part
+
+# live reporting exports may contain real data (the simulated sample in reporting/sample is committed)
+reporting/out/
+
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.idea/
+.vscode/
+reports/

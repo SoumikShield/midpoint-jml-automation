@@ -1,0 +1,2 @@
+event_time,username,requested_role,rule_name,message
+2026-12-16T05:00:00Z,mtanaka,ACC,sod-accountant-vs-finance-manager,"Violation of SoD policy: ""Job: Accountant"" excludes ""Job: Finance Manager"""

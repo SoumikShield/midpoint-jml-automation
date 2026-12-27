@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Structural archetype for every identity that comes from HR. Binds the Person object template. -->
+<archetype oid="bfc49341-3772-5db7-9f71-d6ed7c6ab520" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>HR Person</name>
+    <description>Identity sourced from the HR system. Its lifecycle (joiner, mover, leaver) is driven by the HR feed.</description>
+    <archetypePolicy>
+        <display>
+            <label>HR Person</label>
+            <pluralLabel>HR People</pluralLabel>
+            <icon>
+                <cssClass>fa fa-id-badge</cssClass>
+                <color>#1565c0</color>
+            </icon>
+        </display>
+        <objectTemplateRef oid="e3485508-7468-579d-b971-1687935ccc80"/>
+    </archetypePolicy>
+    <assignment>
+        <assignmentRelation>
+            <holderType>UserType</holderType>
+        </assignmentRelation>
+    </assignment>
+    <archetypeType>structural</archetypeType>
+</archetype>

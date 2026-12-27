@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Team org units: one per people manager (identifier team-<employee_id>). Created on demand by the HR
+  resource. The manager holds the "manager" relation, direct reports are members. Teams carry no access;
+  they only express reporting lines for approvals and access reviews.
+-->
+<archetype oid="b2879f9c-5e66-4a3b-aa6d-16417dbd022f" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Team</name>
+    <description>Reporting line of one people manager (from HR manager_id / manager_flag). No access attached.</description>
+    <archetypePolicy>
+        <display>
+            <label>Team</label>
+            <pluralLabel>Teams</pluralLabel>
+            <icon>
+                <cssClass>fa fa-sitemap</cssClass>
+                <color>#2e7d32</color>
+            </icon>
+        </display>
+    </archetypePolicy>
+    <assignment>
+        <assignmentRelation>
+            <holderType>OrgType</holderType>
+        </assignmentRelation>
+    </assignment>
+    <archetypeType>structural</archetypeType>
+</archetype>

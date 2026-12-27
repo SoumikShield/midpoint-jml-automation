@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org oid="921ec423-f3ed-5ae3-afaf-2717e26f3afc"
+     xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>People (HR)</name>
+    <description>Department HR. HR department code "HR" maps here.</description>
+    <displayName>People (HR)</displayName>
+    <assignment>
+        <targetRef oid="9da61822-9883-5bd2-957a-91e6406f6fe4" type="ArchetypeType"/>
+    </assignment>
+    <assignment>
+        <!-- parent: GlobalTech Solutions -->
+        <targetRef oid="b998ff13-8902-5f33-ae93-688d31ee2ee0" type="OrgType"/>
+    </assignment>
+    <inducement>
+        <description>Department birthright for every member</description>
+        <targetRef oid="df30741c-f0d4-5d00-ae4a-8c48b87f665f" type="RoleType"/>
+    </inducement>
+    <identifier>HR</identifier>
+</org>

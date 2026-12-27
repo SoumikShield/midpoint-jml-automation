@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="9f351297-9575-588e-b338-a3297f73ac61"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Job: Sales Representative</name>
+    <description>Business role for HR job code SALES. Assigned automatically from HR; requestable for temporary cover.</description>
+    <displayName>Sales Representative</displayName>
+    <assignment>
+        <targetRef oid="1ce8643f-d86b-5cad-a2a6-d9c211f3c4ea" type="ArchetypeType"/>
+    </assignment>
+    <inducement>
+        <targetRef oid="6dd5e34f-2200-48a7-89c3-728f5779cb5e" type="RoleType"/>  <!-- CRM: User (Keycloak) -->
+    </inducement>
+    <identifier>SALES</identifier>
+    <requestable>true</requestable>
+    <riskLevel>medium</riskLevel>
+</role>

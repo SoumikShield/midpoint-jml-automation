@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="43611376-cfa6-5759-9558-7b34d0d38d2c"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>LDAP: priv-prod-db-admin</name>
+    <description>Privileged DBA access to production databases. Requestable, two-stage approval, quarterly privileged-access review.</description>
+    <displayName>Production DB: Administrator</displayName>
+    <assignment>
+        <!-- LDAP Group archetype: this role is materialised as cn=priv-prod-db-admin,ou=groups -->
+        <targetRef oid="9f4f4f3d-e14d-5076-b10b-c87f84a51ccd" type="ArchetypeType"/>
+    </assignment>
+    <assignment>
+        <!-- Privileged access request: line manager, then security officer -->
+        <policyRule>
+            <name>approve-privileged-db-access</name>
+            <policyConstraints>
+                <assignment>
+                    <operation>add</operation>
+                </assignment>
+            </policyConstraints>
+            <policyActions>
+                <approval>
+                    <approvalSchema>
+                        <stage>
+                            <number>1</number>
+                            <name>Line manager</name>
+                            <approverExpression>
+                                <script>
+                                    <code>midpoint.getManagersOidsExceptUser(object)</code>
+                                </script>
+                            </approverExpression>
+                            <evaluationStrategy>firstDecides</evaluationStrategy>
+                            <outcomeIfNoApprovers>skip</outcomeIfNoApprovers>
+                        </stage>
+                        <stage>
+                            <number>2</number>
+                            <name>Security officer</name>
+                            <approverRef oid="5e7c0000-0000-4000-8000-000000000501" type="UserType"/>
+                            <evaluationStrategy>firstDecides</evaluationStrategy>
+                        </stage>
+                    </approvalSchema>
+                </approval>
+            </policyActions>
+        </policyRule>
+    </assignment>
+    <identifier>priv-prod-db-admin</identifier>
+    <requestable>true</requestable>
+    <riskLevel>critical</riskLevel>
+</role>

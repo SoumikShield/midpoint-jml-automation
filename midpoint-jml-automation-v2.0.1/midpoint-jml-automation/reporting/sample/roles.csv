@@ -1,0 +1,33 @@
+role_identifier,role_name,role_type,system,risk_level,is_privileged,requestable,requires_approval
+ACC,Accountant,Business role,,high,true,true,false
+DIR,Department Director,Business role,,medium,false,true,false
+ENGMGR,Engineering Manager,Business role,,medium,false,true,false
+FINANL,Financial Analyst,Business role,,medium,false,true,false
+FINMGR,Finance Manager,Business role,,high,true,true,false
+HRBP,HR Business Partner,Business role,,medium,false,true,false
+HRMGR,HR Manager,Business role,,high,true,true,false
+ITSUP,IT Support Engineer,Business role,,medium,false,true,false
+SALES,Sales Representative,Business role,,medium,false,true,false
+SALESMGR,Sales Manager,Business role,,medium,false,true,false
+SRE,Site Reliability Engineer,Business role,,high,true,true,false
+SWE,Software Engineer,Business role,,medium,false,true,false
+SYSADM,Systems Administrator,Business role,,high,true,true,false
+all-staff,All staff,Directory group,LDAP,low,false,false,false
+app-git-developers,Git: Developer,Directory group,LDAP,medium,false,true,false
+app-prod-ops,Production: Operator,Directory group,LDAP,high,true,true,false
+contractors,Contractors,Directory group,LDAP,low,false,false,false
+crm-manager,CRM: Manager,Application role,Keycloak,medium,false,true,false
+crm-user,CRM: User,Application role,Keycloak,low,false,true,false
+dept-engineering,Department: Engineering,Directory group,LDAP,low,false,false,false
+dept-finance,Department: Finance,Directory group,LDAP,low,false,false,false
+dept-it,Department: IT,Directory group,LDAP,low,false,false,false
+dept-people,Department: People (HR),Directory group,LDAP,low,false,false,false
+dept-sales,Department: Sales,Directory group,LDAP,low,false,false,false
+erp_ap_clerk,ERP: Accounts Payable Clerk,Application role,ERP,high,true,true,false
+erp_payment_approver,ERP: Payment Approver,Application role,ERP,high,true,true,false
+erp_viewer,ERP: Viewer,Application role,ERP,medium,false,true,false
+hris-admin,HRIS: Administrator,Application role,Keycloak,critical,true,true,true
+hris-user,HRIS: User,Application role,Keycloak,high,true,true,false
+jira-user,Jira: User,Application role,Keycloak,low,false,true,false
+priv-prod-db-admin,Production DB: Administrator,Directory group,LDAP,critical,true,true,true
+sso-account,SSO: Account,Application role,Keycloak,low,false,false,false

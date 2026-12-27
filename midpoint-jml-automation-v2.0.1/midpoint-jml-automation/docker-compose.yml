@@ -1,0 +1,195 @@
+# GlobalTech Solutions - midPoint JML automation lab
+#
+#   HR (CSV, authoritative) --> midPoint 4.11 (IGA) --> OpenLDAP      (directory: birthright + infrastructure groups)
+#                                                  --> PostgreSQL     (Finance ERP: accounts + DB login roles)
+#                                                  --> Keycloak       (SSO: accounts + application realm roles)
+#
+# Start with:  make init   (creates .env with random secrets, downloads the Keycloak connector, starts, bootstraps)
+#
+# LOCAL LAB ONLY. Every published port is bound to 127.0.0.1. Secrets come from .env (git-ignored).
+# docker-compose.hardened.yml adds LDAPS and removes the directory port; see docs/security.md.
+
+name: jml-midpoint
+
+x-midpoint-repo-env: &midpoint-repo-env
+  MP_SET_midpoint_repository_jdbcUsername: midpoint
+  MP_SET_midpoint_repository_jdbcPassword: ${MP_DB_PASSWORD:?run "make env" to create .env}
+  MP_SET_midpoint_repository_jdbcUrl: jdbc:postgresql://midpoint_data:5432/midpoint
+  MP_SET_midpoint_repository_database: postgresql
+
+services:
+
+  # ---------------------------------------------------------------- Target 1: corporate directory
+  ldap:
+    image: osixia/openldap:1.5.0
+    # --copy-service lets the bootstrap LDIF/schema templates (and TLS certs) come from read-only mounts
+    command: ["--copy-service", "--loglevel", "warning"]
+    environment:
+      LDAP_ORGANISATION: "GlobalTech Solutions"
+      LDAP_DOMAIN: globaltech.example
+      LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD:?run "make env" to create .env}
+      LDAP_CONFIG_PASSWORD: ${LDAP_CONFIG_PASSWORD:?run "make env" to create .env}
+      # Plain LDAP on the internal Docker network for the laptop lab; the hardened profile enables LDAPS.
+      LDAP_TLS: "false"
+    ports:
+      - "127.0.0.1:${LDAP_HOST_PORT:-1389}:389"
+    volumes:
+      - ldap_conf:/etc/ldap/slapd.d
+      - ldap_data:/var/lib/ldap
+      - ./init/ldap/schema:/container/service/slapd/assets/config/bootstrap/schema/custom:ro
+      - ./init/ldap/ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom:ro
+    healthcheck:
+      test: ["CMD-SHELL", "ldapsearch -x -H ldap://localhost -b dc=globaltech,dc=example -D cn=admin,dc=globaltech,dc=example -w \"$$LDAP_ADMIN_PASSWORD\" -s base >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [net]
+
+  # Optional web UI for browsing LDAP:  make ldap-ui
+  ldap_ui:
+    image: osixia/phpldapadmin:0.9.0
+    profiles: ["tools"]
+    environment:
+      PHPLDAPADMIN_LDAP_HOSTS: ldap
+      PHPLDAPADMIN_HTTPS: "false"
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on: [ldap]
+    networks: [net]
+
+  # ---------------------------------------------------------------- Target 2: Finance ERP (PostgreSQL)
+  erp_db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: erp_owner
+      POSTGRES_PASSWORD: ${ERP_DB_OWNER_PASSWORD:?run "make env" to create .env}
+      POSTGRES_DB: erp
+      # read once by init/erp/10-erp-schema.sh on first start
+      ERP_CONNECTOR_PASSWORD: ${ERP_CONNECTOR_PASSWORD:?run "make env" to create .env}
+      ERP_REPORTING_PASSWORD: ${ERP_REPORTING_PASSWORD:?run "make env" to create .env}
+    # No host port: midPoint reaches it on the internal network; tools use `docker compose exec`.
+    volumes:
+      - erp_data:/var/lib/postgresql/data
+      - ./init/erp:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_owner -d erp"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [net]
+
+  # ---------------------------------------------------------------- Target 3: Keycloak SSO
+  keycloak:
+    image: quay.io/keycloak/keycloak:${KC_VER:-26.6.1}
+    # Development mode (HTTP, embedded H2) keeps the lab light. The realm, its roles, apps and the
+    # midPoint service client come from init/keycloak/globaltech-realm.json on first start.
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run "make env" to create .env}
+      # substituted into the realm file (${KC_MIDPOINT_CLIENT_SECRET}) during import
+      KC_MIDPOINT_CLIENT_SECRET: ${KC_MIDPOINT_CLIENT_SECRET:?run "make env" to create .env}
+    ports:
+      - "127.0.0.1:${KC_HOST_PORT:-8180}:8080"
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./init/keycloak:/opt/keycloak/data/import:ro
+    healthcheck:
+      # the image has no curl: talk HTTP over bash's /dev/tcp
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/8080 && printf 'GET /realms/globaltech HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q ' 200'"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+    networks: [net]
+
+  # ---------------------------------------------------------------- midPoint repository
+  midpoint_data:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: midpoint
+      POSTGRES_PASSWORD: ${MP_DB_PASSWORD:?run "make env" to create .env}
+      POSTGRES_INITDB_ARGS: --lc-collate=en_US.utf8 --lc-ctype=en_US.utf8
+    volumes:
+      - midpoint_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U midpoint"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [net]
+
+  # One-shot: creates the native repository schema on first start (official Evolveum pattern)
+  data_init:
+    image: evolveum/midpoint:${MP_VER:-4.11.2}
+    command: >
+      bash -c "
+      cd /opt/midpoint ;
+      bin/midpoint.sh init-native ;
+      bin/ninja.sh -B info >/dev/null 2>/tmp/ninja.log ;
+      grep -q \"ERROR\" /tmp/ninja.log && (
+      bin/ninja.sh run-sql --create --mode REPOSITORY ;
+      bin/ninja.sh run-sql --create --mode AUDIT
+      ) || echo 'Repository init is not needed.' ;
+      "
+    depends_on:
+      midpoint_data:
+        condition: service_healthy
+    environment:
+      <<: *midpoint-repo-env
+      MP_INIT_CFG: /opt/midpoint/var
+    volumes:
+      - midpoint_home:/opt/midpoint/var
+    networks: [net]
+
+  # ---------------------------------------------------------------- IGA engine
+  midpoint_server:
+    image: evolveum/midpoint:${MP_VER:-4.11.2}
+    command: ["/opt/midpoint/bin/midpoint.sh", "container"]
+    depends_on:
+      data_init:
+        condition: service_completed_successfully
+      midpoint_data:
+        condition: service_healthy
+      ldap:
+        condition: service_healthy
+      erp_db:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MP_HOST_PORT:-8080}:8080"
+    environment:
+      <<: *midpoint-repo-env
+      MP_SET_midpoint_administrator_initialPassword: ${MP_ADMIN_PASSWORD:?run "make env" to create .env}
+      MP_UNSET_midpoint_repository_hibernateHbm2ddl: "1"
+      MP_NO_ENV_COMPAT: "1"
+      # Connector secrets and endpoints as midPoint constants (<const> in the resource definitions).
+      # Names contain "Password"/"Secret", so midpoint.sh masks them in the container log.
+      MP_SET_midpoint_constants_ldapIdmPassword: ${LDAP_IDM_PASSWORD:?run "make env" to create .env}
+      MP_SET_midpoint_constants_ldapPort: "389"
+      MP_SET_midpoint_constants_ldapConnectionSecurity: none
+      MP_SET_midpoint_constants_erpConnectorPassword: ${ERP_CONNECTOR_PASSWORD:?run "make env" to create .env}
+      MP_SET_midpoint_constants_keycloakClientSecret: ${KC_MIDPOINT_CLIENT_SECRET:?run "make env" to create .env}
+      # Every first-level file under init/midpoint/<dir>/ is copied into midPoint home once:
+      #   post-initial-objects/*.xml -> imported on first start (archetypes, resources, roles, tasks...)
+      #   resources/hr.csv           -> the HR feed read by the CSV connector
+      MP_ENTRY_POINT: /opt/midpoint-dirs-docker-entrypoint
+      MP_MEM_MAX: ${MP_MEM_MAX:-2048m}
+    volumes:
+      - midpoint_home:/opt/midpoint/var
+      - ./init/midpoint:/opt/midpoint-dirs-docker-entrypoint:ro
+      # Keycloak connector jar (make connectors downloads it and checks its SHA-256)
+      - ./connectors:/opt/midpoint/var/icf-connectors:ro
+    networks: [net]
+
+networks:
+  net:
+    driver: bridge
+
+volumes:
+  ldap_conf:
+  ldap_data:
+  erp_data:
+  keycloak_data:
+  midpoint_data:
+  midpoint_home:

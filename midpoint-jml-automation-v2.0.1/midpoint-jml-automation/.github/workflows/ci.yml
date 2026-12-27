@@ -1,0 +1,164 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"      # weekly full run, catches upstream image changes
+
+env:
+  MIDPOINT_TAG: v4.11.2
+  KC_VER: 26.6.1
+
+jobs:
+  # ------------------------------------------------------------------ 1. static checks (every push)
+  validate:
+    name: Validate configuration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: No secrets or downloads committed
+        run: |
+          tracked="$(git ls-files .env 'certs/*' 'connectors/*.jar' 'reporting/out/*')"
+          if [ -n "$tracked" ]; then echo "::error::must not be committed: $tracked"; exit 1; fi
+
+      - name: Fetch midPoint XSD schemas (${{ env.MIDPOINT_TAG }})
+        run: |
+          git init -q mpschema && cd mpschema
+          git remote add origin https://github.com/Evolveum/midpoint.git
+          git sparse-checkout set infra/schema/src/main/resources/xml/ns/public
+          git fetch -q --depth 1 --filter=blob:none origin "refs/tags/${MIDPOINT_TAG}"
+          git checkout -q FETCH_HEAD
+
+      - name: Lint midPoint objects against the schema
+        run: python tools/lint_objects.py --xsd-dir mpschema/infra/schema/src/main/resources/xml/ns/public
+
+      - name: Offline tests (HR data, access model, security conventions, reporting schema)
+        run: |
+          pip install -r requirements-dev.txt
+          python -m pytest -v tests/test_offline.py
+
+      - name: Validate docker compose files (laptop and hardened profiles)
+        run: |
+          python tools/mkenv.py --out .env
+          docker compose config -q
+          docker compose -f docker-compose.yml -f docker-compose.hardened.yml config -q
+
+  # ------------------------------------------------------------------ 2. target contracts (every push, ~2 min)
+  targets:
+    name: Target contracts (PostgreSQL ERP, Keycloak)
+    needs: validate
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: ci
+      PGPASSWORD: ci-only
+      TARGET_PG: "1"
+      TARGET_KC_URL: http://localhost:8180
+      KC_MIDPOINT_CLIENT_SECRET: ci-only-client-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Start Keycloak with the lab realm
+        run: |
+          docker run -d --name kc -p 8180:8080 \
+            -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=ci-only-admin \
+            -e KC_MIDPOINT_CLIENT_SECRET="$KC_MIDPOINT_CLIENT_SECRET" \
+            -v "$PWD/init/keycloak:/opt/keycloak/data/import:ro" \
+            quay.io/keycloak/keycloak:${KC_VER} start-dev --import-realm
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8180/realms/globaltech >/dev/null && break; sleep 3
+          done
+          curl -fs http://localhost:8180/realms/globaltech >/dev/null
+      - name: ERP schema and Keycloak realm behave as the connectors expect
+        run: python -m pytest -v tests/test_targets.py
+      - name: Keycloak log on failure
+        if: failure()
+        run: docker logs kc | tail -n 200
+
+  # ------------------------------------------------------------------ 3. full lab end-to-end (main, weekly, manual)
+  e2e:
+    name: End-to-end JML (midPoint + LDAP + ERP + Keycloak)
+    needs: targets
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+
+      - name: Generate secrets and fetch the Keycloak connector
+        run: |
+          python tools/mkenv.py
+          python tools/get_connectors.py
+
+      - name: Start lab
+        run: |
+          docker compose up -d
+          python tools/mpctl.py wait
+
+      - name: Bootstrap (service passwords, groups, 275 joiners, reconcile all targets)
+        run: |
+          set -o pipefail
+          python tools/mpctl.py bootstrap | tee bootstrap.log
+
+      - name: JML end-to-end tests
+        run: |
+          mkdir -p reports
+          E2E=1 python -m pytest -v --junitxml=reports/e2e-junit.xml tests/test_jml_e2e.py
+
+      - name: Evidence - final report and reporting export
+        if: always()
+        run: |
+          mkdir -p reports
+          cp bootstrap.log reports/ 2>/dev/null || true
+          python tools/mpctl.py report --all > reports/final-report.txt 2>&1 || true
+          python tools/reporting.py export --out reports/export || true
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY" || true
+          import xml.etree.ElementTree as ET
+          r = ET.parse("reports/e2e-junit.xml").getroot()
+          s = r if r.tag == "testsuite" else r.find("testsuite")
+          print(f"### End-to-end: {s.get('tests')} tests, {s.get('failures')} failures, {s.get('errors')} errors, "
+                f"{s.get('skipped')} skipped ({float(s.get('time')):.0f}s)\n")
+          print("| test | result |\n|---|---|")
+          for c in s.iter("testcase"):
+              res = "failed" if c.find("failure") is not None or c.find("error") is not None else \
+                    "skipped" if c.find("skipped") is not None else "passed"
+              print(f"| {c.get('name')} | {res} |")
+          EOF
+          tail -n 8 reports/final-report.txt >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: reports/
+          retention-days: 30
+
+      - name: midPoint log on failure
+        if: failure()
+        run: docker compose logs --no-color midpoint_server | tail -n 400

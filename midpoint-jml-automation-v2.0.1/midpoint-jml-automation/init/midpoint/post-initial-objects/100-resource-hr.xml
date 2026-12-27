@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HR system (authoritative source)
+
+  The HR feed is a CSV export (one row per worker). midPoint reconciles it and drives the
+  whole Joiner / Mover / Leaver lifecycle from it:
+
+    employee_id   -> personalNumber            (correlation key, immutable)
+    first_name    -> givenName
+    last_name     -> familyName
+    department    -> organizationalUnit + membership in the department Org   (MOVER)
+    job_code      -> title + assignment of the business role for that job    (MOVER)
+    worker_type   -> auxiliary archetype Employee / Contractor
+    manager_id    -> member of the line manager's team Org (team-<manager_id>), created on demand
+    manager_flag  -> "manager" relation to the worker's own team Org (approvals, access reviews)
+    location      -> locality
+    job_title, hire_date, end_date: informational (reporting), not mapped
+    status        -> lifecycleState:  active -> active                         (JOINER)
+                                      leave -> suspended  (access kept, disabled)
+                                      terminated -> archived (access revoked)  (LEAVER)
+
+  Every assignment produced here carries an assignment *subtype* (hr-*) and a mapping *range*
+  that matches that subtype. That makes HR authoritative for exactly the assignments it created:
+  when a department / job changes, the old assignment is removed and the new one added in the
+  same operation, while manually requested access is left alone.
+-->
+<resource oid="27f897e1-cc8f-53a5-8dee-b81bbe337844"
+          xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:icfc="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/connector-schema-3">
+
+    <name>HR System</name>
+    <description>Authoritative HR feed (CSV). Source of truth for identity data and JML events.</description>
+
+    <connectorRef type="ConnectorType">
+        <filter>
+            <q:text>connectorType = "com.evolveum.polygon.connector.csv.CsvConnector"</q:text>
+        </filter>
+    </connectorRef>
+
+    <connectorConfiguration>
+        <icfc:configurationProperties
+                xmlns:csv="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/bundle/com.evolveum.polygon.connector-csv/com.evolveum.polygon.connector.csv.CsvConnector">
+            <csv:filePath>/opt/midpoint/var/resources/hr.csv</csv:filePath>
+            <csv:encoding>utf-8</csv:encoding>
+            <csv:fieldDelimiter>,</csv:fieldDelimiter>
+            <csv:multivalueDelimiter>;</csv:multivalueDelimiter>
+            <csv:uniqueAttribute>employee_id</csv:uniqueAttribute>
+        </icfc:configurationProperties>
+    </connectorConfiguration>
+
+    <schemaHandling>
+        <objectType>
+            <kind>account</kind>
+            <intent>default</intent>
+            <displayName>HR worker record</displayName>
+            <default>true</default>
+            <delineation>
+                <objectClass>ri:AccountObjectClass</objectClass>
+            </delineation>
+            <focus>
+                <type>UserType</type>
+                <!-- Structural archetype: carries the user object template (naming, email, ...) -->
+                <archetypeRef oid="bfc49341-3772-5db7-9f71-d6ed7c6ab520"/>
+            </focus>
+
+            <!-- ============================================================ identity data -->
+            <attribute>
+                <ref>ri:employee_id</ref>
+                <displayName>Employee ID</displayName>
+                <inbound>
+                    <name>hr-employee-id-to-personal-number</name>
+                    <strength>strong</strength>
+                    <target>
+                        <path>$focus/personalNumber</path>
+                    </target>
+                    <evaluationPhases>
+                        <include>beforeCorrelation</include>
+                        <include>clockwork</include>
+                    </evaluationPhases>
+                </inbound>
+            </attribute>
+
+            <attribute>
+                <ref>ri:first_name</ref>
+                <displayName>First name</displayName>
+                <inbound>
+                    <name>hr-first-name</name>
+                    <strength>strong</strength>
+                    <target>
+                        <path>$focus/givenName</path>
+                    </target>
+                </inbound>
+            </attribute>
+
+            <attribute>
+                <ref>ri:last_name</ref>
+                <displayName>Last name</displayName>
+                <inbound>
+                    <name>hr-last-name</name>
+                    <strength>strong</strength>
+                    <target>
+                        <path>$focus/familyName</path>
+                    </target>
+                </inbound>
+            </attribute>
+
+            <!-- ============================================================ department (MOVER) -->
+            <attribute>
+                <ref>ri:department</ref>
+                <displayName>Department code</displayName>
+                <inbound>
+                    <name>hr-department-to-organizational-unit</name>
+                    <strength>strong</strength>
+                    <target>
+                        <path>$focus/organizationalUnit</path>
+                        <set>
+                            <predefined>all</predefined>
+                        </set>
+                    </target>
+                </inbound>
+                <inbound>
+                    <name>hr-department-to-org-membership</name>
+                    <description>
+                        Department code -> membership in the department Org (Org.identifier = code).
+                        Department Orgs induce the department's birthright access.
+                    </description>
+                    <strength>strong</strength>
+                    <expression>
+                        <assignmentTargetSearch>
+                            <targetType>OrgType</targetType>
+                            <filter>
+                                <q:text>identifier = $input</q:text>
+                            </filter>
+                            <assignmentProperties>
+                                <subtype>hr-department</subtype>
+                            </assignmentProperties>
+                        </assignmentTargetSearch>
+                    </expression>
+                    <target>
+                        <path>$focus/assignment</path>
+                        <set>
+                            <condition>
+                                <script>
+                                    <code>input?.subtype?.contains('hr-department') ?: false</code>
+                                </script>
+                            </condition>
+                        </set>
+                    </target>
+                </inbound>
+            </attribute>
+
+            <!-- ============================================================ job (MOVER) -->
+            <attribute>
+                <ref>ri:job_code</ref>
+                <displayName>Job code</displayName>
+                <inbound>
+                    <name>hr-job-code-to-title</name>
+                    <strength>strong</strength>
+                    <target>
+                        <path>$focus/title</path>
+                    </target>
+                </inbound>
+                <inbound>
+                    <name>hr-job-code-to-business-role</name>
+                    <description>
+                        Job code -> business role whose identifier equals the job code (e.g. SWE, ACC).
+                        Business roles bundle the application access a job needs.
+                    </description>
+                    <strength>strong</strength>
+                    <expression>
+                        <assignmentTargetSearch>
+                            <targetType>RoleType</targetType>
+                            <filter>
+                                <q:text>identifier = $input</q:text>
+                            </filter>
+                            <assignmentProperties>
+                                <subtype>hr-job</subtype>
+                            </assignmentProperties>
+                        </assignmentTargetSearch>
+                    </expression>
+                    <target>
+                        <path>$focus/assignment</path>
+                        <set>
+                            <condition>
+                                <script>
+                                    <code>input?.subtype?.contains('hr-job') ?: false</code>
+                                </script>
+                            </condition>
+                        </set>
+                    </target>
+                </inbound>
+            </attribute>
+
+            <!-- ============================================================ worker type -->
+            <attribute>
+                <ref>ri:worker_type</ref>
+                <displayName>Worker type</displayName>
+                <inbound>
+                    <name>hr-worker-type-to-archetype</name>
+                    <description>employee / contractor -> auxiliary archetype with that identifier</description>
+                    <strength>strong</strength>
+                    <expression>
+                        <assignmentTargetSearch>
+                            <targetType>ArchetypeType</targetType>
+                            <filter>
+                                <q:text>identifier = $input</q:text>
+                            </filter>
+                            <assignmentProperties>
+                                <subtype>hr-worker-type</subtype>
+                            </assignmentProperties>
+                        </assignmentTargetSearch>
+                    </expression>
+                    <target>
+                        <path>$focus/assignment</path>
+                        <set>
+                            <condition>
+                                <script>
+                                    <code>input?.subtype?.contains('hr-worker-type') ?: false</code>
+                                </script>
+                            </condition>
+                        </set>
+                    </target>
+                </inbound>
+            </attribute>
+
+            <!-- ============================================================ location -->
+            <attribute>
+                <ref>ri:location</ref>
+                <displayName>Work location</displayName>
+                <inbound>
+                    <name>hr-location-to-locality</name>
+                    <strength>strong</strength>
+                    <target>
+                        <path>$focus/locality</path>
+                    </target>
+                </inbound>
+            </attribute>
+
+            <!-- ============================================================ line management -->
+            <!--
+                Individual reporting lines. Every people manager owns a small "team" Org (team-<employee_id>,
+                created on demand under "Reporting lines"):
+                  * manager_id    -> the worker is a MEMBER of team-<manager_id>
+                  * manager_flag  -> Y: the worker is the MANAGER of team-<own employee_id>
+                midPoint's standard manager resolution (approvals: getManagersOidsExceptUser, certifications:
+                useObjectManager) therefore returns the worker's direct line manager. A manager change in HR
+                swaps the team membership in the same operation (range = subtype hr-team).
+            -->
+            <attribute>
+                <ref>ri:manager_id</ref>
+                <displayName>Line manager (employee ID)</displayName>
+                <inbound>
+                    <name>hr-manager-id-to-team-membership</name>
+                    <strength>strong</strength>
+                    <expression>
+                        <assignmentTargetSearch>
+                            <targetType>OrgType</targetType>
+                            <filter>
+                                <q:equal>
+                                    <q:path>identifier</q:path>
+                                    <expression>
+                                        <script>
+                                            <code>'team-' + basic.stringify(input).trim()</code>
+                                        </script>
+                                    </expression>
+                                </q:equal>
+                            </filter>
+                            <createOnDemand>true</createOnDemand>
+                            <populateObject>
+                                <populateItem>
+                                    <expression>
+                                        <script>
+                                            <code>'team-' + basic.stringify(input).trim()</code>
+                                        </script>
+                                    </expression>
+                                    <target>
+                                        <path>name</path>
+                                    </target>
+                                </populateItem>
+                                <populateItem>
+                                    <expression>
+                                        <script>
+                                            <code>'team-' + basic.stringify(input).trim()</code>
+                                        </script>
+                                    </expression>
+                                    <target>
+                                        <path>identifier</path>
+                                    </target>
+                                </populateItem>
+                                <populateItem>
+                                    <expression>
+                                        <script>
+                                            <code>'Direct reports of employee ' + basic.stringify(input).trim()</code>
+                                        </script>
+                                    </expression>
+                                    <target>
+                                        <path>displayName</path>
+                                    </target>
+                                </populateItem>
+                                <populateItem>
+                                    <!-- Team archetype -->
+                                    <expression>
+                                        <value>
+                                            <targetRef oid="b2879f9c-5e66-4a3b-aa6d-16417dbd022f" type="ArchetypeType"/>
+                                        </value>
+                                    </expression>
+                                    <target>
+                                        <path>assignment</path>
+                                    </target>
+                                </populateItem>
+                                <populateItem>
+                                    <!-- parent: "Reporting lines" -->
+                                    <expression>
+                                        <value>
+                                            <targetRef oid="1f3a8931-1512-4489-9434-35b3c7562173" type="OrgType"/>
+                                        </value>
+                                    </expression>
+                                    <target>
+                                        <path>assignment</path>
+                                    </target>
+                                </populateItem>
+                            </populateObject>
+                            <assignmentProperties>
+                                <subtype>hr-team</subtype>
+                            </assignmentProperties>
+                        </assignmentTargetSearch>
+                    </expression>
+                    <target>
+                        <path>$focus/assignment</path>
+                        <set>
+                            <condition>
+                                <script>
+                                    <code>input?.subtype?.contains('hr-team') ?: false</code>
+                                </script>
+                            </condition>
+                        </set>
+                    </target>
+                    <condition>
+                        <!-- department heads have no line manager in the feed -->
+                        <script>
+                            <code>basic.stringify(input)?.trim() as boolean</code>
+                        </script>
+                    </condition>
+                </inbound>
+            </attribute>
+
+            <attribute>
+                <ref>ri:manager_flag</ref>
+                <displayName>People manager (Y/N)</displayName>
+                <inbound>
+                    <name>hr-manager-flag-to-team-manager</name>
+                    <description>Y -> "manager" relation to the worker's own team Org (team-&lt;employee_id&gt;).</description>
+                    <strength>strong</strength>
+                    <expression>
+                        <assignmentTargetSearch>
+                            <targetType>OrgType</targetType>
+                            <filter>
+                                <q:equal>
+                                    <q:path>identifier</q:path>
+                                    <expression>
+                                        <script>
+                                            <code>'team-' + basic.getAttributeValue(projection, 'employee_id')</code>
+                                        </script>
+                                    </expression>
+                                </q:equal>
+                            </filter>
+                            <createOnDemand>true</createOnDemand>
+                            <populateObject>
+                                <populateItem>
+                                    <expression>
+                                        <script>
+                                            <code>'team-' + basic.getAttributeValue(projection, 'employee_id')</code>
+                                        </script>
+                                    </expression>
+                                    <target>
+                                        <path>name</path>
+                                    </target>
+                                </populateItem>
+                                <populateItem>
+                                    <expression>
+                                        <script>
+                                            <code>'team-' + basic.getAttributeValue(projection, 'employee_id')</code>
+                                        </script>
+                                    </expression>
+                                    <target>
+                                        <path>identifier</path>
+                                    </target>
+                                </populateItem>
+                                <populateItem>
+                                    <expression>
+                                        <script>
+                                            <code>'Direct reports of employee ' + basic.getAttributeValue(projection, 'employee_id')</code>
+                                        </script>
+                                    </expression>
+                                    <target>
+                                        <path>displayName</path>
+                                    </target>
+                                </populateItem>
+                                <populateItem>
+                                    <expression>
+                                        <value>
+                                            <targetRef oid="b2879f9c-5e66-4a3b-aa6d-16417dbd022f" type="ArchetypeType"/>
+                                        </value>
+                                    </expression>
+                                    <target>
+                                        <path>assignment</path>
+                                    </target>
+                                </populateItem>
+                                <populateItem>
+                                    <expression>
+                                        <value>
+                                            <targetRef oid="1f3a8931-1512-4489-9434-35b3c7562173" type="OrgType"/>
+                                        </value>
+                                    </expression>
+                                    <target>
+                                        <path>assignment</path>
+                                    </target>
+                                </populateItem>
+                            </populateObject>
+                            <assignmentProperties>
+                                <relation>manager</relation>
+                                <subtype>hr-team-manager</subtype>
+                            </assignmentProperties>
+                        </assignmentTargetSearch>
+                    </expression>
+                    <target>
+                        <path>$focus/assignment</path>
+                        <set>
+                            <condition>
+                                <script>
+                                    <code>input?.subtype?.contains('hr-team-manager') ?: false</code>
+                                </script>
+                            </condition>
+                        </set>
+                    </target>
+                    <condition>
+                        <script>
+                            <code>basic.stringify(input)?.trim()?.equalsIgnoreCase('Y') ?: false</code>
+                        </script>
+                    </condition>
+                </inbound>
+            </attribute>
+
+            <!-- ============================================================ status (JOINER / LEAVER) -->
+            <attribute>
+                <ref>ri:status</ref>
+                <displayName>Employment status</displayName>
+                <inbound>
+                    <name>hr-status-to-lifecycle-state</name>
+                    <description>
+                        active     -> active    : identity and all access enabled
+                        leave      -> suspended : identity disabled, assignments kept (fast return)
+                        terminated -> archived  : identity disabled, ALL assignments inactive, so
+                                                  downstream accounts are disabled and later deleted
+                    </description>
+                    <strength>strong</strength>
+                    <expression>
+                        <script>
+                            <code>
+                                switch (basic.stringify(input)?.trim()?.toLowerCase()) {
+                                    case 'active':     return 'active'
+                                    case 'leave':      return 'suspended'
+                                    case 'terminated': return 'archived'
+                                    default:           return 'draft'   // unknown status: fail safe, grant nothing
+                                }
+                            </code>
+                        </script>
+                    </expression>
+                    <target>
+                        <path>$focus/lifecycleState</path>
+                    </target>
+                </inbound>
+            </attribute>
+
+            <correlation>
+                <correlators>
+                    <items>
+                        <name>correlate-by-employee-id</name>
+                        <item>
+                            <ref>personalNumber</ref>
+                        </item>
+                    </items>
+                </correlators>
+            </correlation>
+
+            <synchronization>
+                <reaction>
+                    <name>joiner-create-identity</name>
+                    <situation>unmatched</situation>
+                    <actions>
+                        <addFocus/>
+                    </actions>
+                </reaction>
+                <reaction>
+                    <name>linked-synchronize</name>
+                    <situation>linked</situation>
+                    <actions>
+                        <synchronize/>
+                    </actions>
+                </reaction>
+                <reaction>
+                    <name>unlinked-link</name>
+                    <situation>unlinked</situation>
+                    <actions>
+                        <link/>
+                    </actions>
+                </reaction>
+                <reaction>
+                    <name>record-vanished-disable-identity</name>
+                    <description>
+                        Safety net: a worker that silently disappears from the HR feed is disabled
+                        (not deleted) so that the gap can be investigated. A proper leaver comes
+                        through status=terminated instead.
+                    </description>
+                    <situation>deleted</situation>
+                    <actions>
+                        <inactivateFocus/>
+                    </actions>
+                </reaction>
+            </synchronization>
+        </objectType>
+    </schemaHandling>
+
+    <projection>
+        <!-- HR is a read-only source: midPoint never writes back into it -->
+        <assignmentPolicyEnforcement>none</assignmentPolicyEnforcement>
+    </projection>
+</resource>

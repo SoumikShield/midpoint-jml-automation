@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Person object template (bound through the "HR Person" archetype).
+
+  * Username: first initial + surname, lower-case ASCII, max 8 chars, made unique with a numeric
+    suffix (psharma, psharma2, psharma3 ...). Generated once and never changed on rename (weak).
+  * Full name and e-mail are derived from HR names.
+-->
+<objectTemplate oid="e3485508-7468-579d-b971-1687935ccc80"
+                xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Person Object Template</name>
+    <description>Naming and derived attributes for HR-sourced identities.</description>
+
+    <iterationSpecification>
+        <maxIterations>99</maxIterations>
+        <tokenExpression>
+            <description>First try has no suffix, then 2, 3, ... (never "1")</description>
+            <script>
+                <code>iteration == 0 ? "" : (iteration + 1).toString()</code>
+            </script>
+        </tokenExpression>
+    </iterationSpecification>
+
+    <item>
+        <ref>name</ref>
+        <mapping>
+            <name>generate-username</name>
+            <description>jsmith-style username, unique via iteration token; not regenerated on rename</description>
+            <strength>weak</strength>
+            <source>
+                <path>givenName</path>
+            </source>
+            <source>
+                <path>familyName</path>
+            </source>
+            <expression>
+                <script>
+                    <code>
+                        def given  = basic.norm(basic.stringify(givenName))?.replaceAll('[^a-z]', '') ?: ''
+                        def family = basic.norm(basic.stringify(familyName))?.replaceAll('[^a-z]', '') ?: ''
+                        return (given.take(1) + family).take(8) + iterationToken
+                    </code>
+                </script>
+            </expression>
+        </mapping>
+    </item>
+
+    <item>
+        <ref>fullName</ref>
+        <mapping>
+            <name>generate-full-name</name>
+            <strength>strong</strength>
+            <source>
+                <path>givenName</path>
+            </source>
+            <source>
+                <path>familyName</path>
+            </source>
+            <expression>
+                <script>
+                    <code>basic.concatName(givenName, familyName)</code>
+                </script>
+            </expression>
+        </mapping>
+    </item>
+
+    <item>
+        <ref>emailAddress</ref>
+        <mapping>
+            <name>generate-email</name>
+            <description>firstname.lastname[N]@globaltech.example, generated once</description>
+            <strength>weak</strength>
+            <source>
+                <path>givenName</path>
+            </source>
+            <source>
+                <path>familyName</path>
+            </source>
+            <expression>
+                <script>
+                    <code>
+                        def given  = basic.norm(basic.stringify(givenName))?.replaceAll('[^a-z]', '')
+                        def family = basic.norm(basic.stringify(familyName))?.replaceAll('[^a-z]', '')
+                        if (!given || !family) { return null }
+                        return given + '.' + family + iterationToken + '@globaltech.example'
+                    </code>
+                </script>
+            </expression>
+        </mapping>
+    </item>
+</objectTemplate>

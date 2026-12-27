@@ -1,0 +1,11 @@
+# Server-side sorting + VLV overlay: lets the ConnId LDAP connector page through large directories.
+dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: sssvlv
+
+dn: olcOverlay=sssvlv,olcDatabase={1}{{ LDAP_BACKEND }},cn=config
+changetype: add
+objectClass: olcSssVlvConfig
+objectClass: olcOverlayConfig
+olcOverlay: sssvlv

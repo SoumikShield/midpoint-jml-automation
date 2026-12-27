@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<task oid="01d464b7-08a5-5ca2-afaf-b34bd458146e"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Recompute roles (provision LDAP groups)</name>
+    <description>Makes sure every LDAP Group role has its groupOfNames entry. Run once after import, then daily.</description>
+    <assignment>
+        <targetRef oid="00000000-0000-0000-0000-000000000502" type="ArchetypeType"/>
+    </assignment>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+    <!-- Imported suspended; tools/mpctl.py bootstrap runs them in the right order, then resumes the schedule -->
+    <executionState>suspended</executionState>
+    <schedule>
+        <recurrence>recurring</recurrence>
+        <interval>86400</interval>
+    </schedule>
+    <activity>
+        <work>
+            <recomputation>
+                <objects>
+                    <type>RoleType</type>
+                </objects>
+            </recomputation>
+        </work>
+    </activity>
+</task>

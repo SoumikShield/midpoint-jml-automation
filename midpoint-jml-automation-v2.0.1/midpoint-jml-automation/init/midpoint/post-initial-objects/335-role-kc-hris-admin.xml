@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="7017f02b-8467-4ea4-b832-89f68780b86d"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3">
+    <name>Keycloak: hris-admin</name>
+    <description>Administration of the HR information system (all employee PII, configuration). Requestable, two-stage approval, privileged access review.</description>
+    <displayName>HRIS: Administrator</displayName>
+    <assignment>
+        <!-- Application Role archetype (classification only) -->
+        <targetRef oid="67f5d4ac-7fe2-4647-ab25-1e60c87eac15" type="ArchetypeType"/>
+    </assignment>
+    <assignment>
+        <!-- Privileged access request: line manager, then security officer -->
+        <policyRule>
+            <name>approve-privileged-hris-admin</name>
+            <policyConstraints>
+                <assignment>
+                    <operation>add</operation>
+                </assignment>
+            </policyConstraints>
+            <policyActions>
+                <approval>
+                    <approvalSchema>
+                        <stage>
+                            <number>1</number>
+                            <name>Line manager</name>
+                            <approverExpression>
+                                <script>
+                                    <code>midpoint.getManagersOidsExceptUser(object)</code>
+                                </script>
+                            </approverExpression>
+                            <evaluationStrategy>firstDecides</evaluationStrategy>
+                            <outcomeIfNoApprovers>skip</outcomeIfNoApprovers>
+                        </stage>
+                        <stage>
+                            <number>2</number>
+                            <name>Security officer</name>
+                            <approverRef oid="5e7c0000-0000-4000-8000-000000000501" type="UserType"/>
+                            <evaluationStrategy>firstDecides</evaluationStrategy>
+                        </stage>
+                    </approvalSchema>
+                </approval>
+            </policyActions>
+        </policyRule>
+    </assignment>
+    <inducement>
+        <description>SSO account with realm role hris-admin</description>
+        <construction>
+            <resourceRef oid="b4b98dcf-ce46-4405-ba33-176e483ca057" type="ResourceType"/>
+            <kind>account</kind>
+            <intent>default</intent>
+            <attribute>
+                <ref>ri:realmRoles</ref>
+                <outbound>
+                    <name>realm-role-hris-admin</name>
+                    <strength>strong</strength>
+                    <expression>
+                        <value>hris-admin</value>
+                    </expression>
+                </outbound>
+            </attribute>
+        </construction>
+    </inducement>
+    <identifier>hris-admin</identifier>
+    <requestable>true</requestable>
+    <riskLevel>critical</riskLevel>
+</role>

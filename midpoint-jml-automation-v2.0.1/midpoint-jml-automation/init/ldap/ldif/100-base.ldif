@@ -1,0 +1,26 @@
+# Directory skeleton. People and groups are created by midPoint, not seeded here.
+dn: ou=people,{{ LDAP_BASE_DN }}
+objectClass: top
+objectClass: organizationalUnit
+ou: people
+description: User accounts provisioned by midPoint from the HR feed
+
+dn: ou=groups,{{ LDAP_BASE_DN }}
+objectClass: top
+objectClass: organizationalUnit
+ou: groups
+description: Groups whose lifecycle is owned by midPoint roles
+
+dn: ou=administrators,{{ LDAP_BASE_DN }}
+objectClass: top
+objectClass: organizationalUnit
+ou: administrators
+
+# Least-privilege service account used by the midPoint LDAP connector. It is created WITHOUT a
+# password; `tools/mpctl.py bootstrap` sets LDAP_IDM_PASSWORD from .env, so no secret is committed.
+dn: cn=idm,ou=administrators,{{ LDAP_BASE_DN }}
+objectClass: top
+objectClass: person
+cn: idm
+sn: midPoint IDM service account
+description: Service account used by midPoint to manage ou=people and ou=groups

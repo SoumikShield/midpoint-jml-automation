@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="df30741c-f0d4-5d00-ae4a-8c48b87f665f"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>LDAP: dept-people</name>
+    <description>Department birthright for HR.</description>
+    <displayName>Department: People (HR)</displayName>
+    <assignment>
+        <!-- LDAP Group archetype: this role is materialised as cn=dept-people,ou=groups -->
+        <targetRef oid="9f4f4f3d-e14d-5076-b10b-c87f84a51ccd" type="ArchetypeType"/>
+    </assignment>
+    <identifier>dept-people</identifier>
+    <requestable>false</requestable>
+    <riskLevel>low</riskLevel>
+</role>

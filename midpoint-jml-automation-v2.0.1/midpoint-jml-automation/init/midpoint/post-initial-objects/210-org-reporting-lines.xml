@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Root of the reporting-line tree. Team orgs (team-<employee_id>) are created under it on demand. -->
+<org oid="1f3a8931-1512-4489-9434-35b3c7562173"
+     xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Reporting lines</name>
+    <description>One team per people manager, derived from the HR manager_id column.</description>
+    <displayName>Reporting lines</displayName>
+    <identifier>REPORTING-LINES</identifier>
+    <displayOrder>2</displayOrder>
+</org>

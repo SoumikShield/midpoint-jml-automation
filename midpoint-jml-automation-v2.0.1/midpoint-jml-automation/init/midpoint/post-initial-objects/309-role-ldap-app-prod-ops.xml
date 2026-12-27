@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="78a22146-6752-5627-a4b6-71538eab64b4"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>LDAP: app-prod-ops</name>
+    <description>Read and restart access to production workloads.</description>
+    <displayName>Production: Operator</displayName>
+    <assignment>
+        <!-- LDAP Group archetype: this role is materialised as cn=app-prod-ops,ou=groups -->
+        <targetRef oid="9f4f4f3d-e14d-5076-b10b-c87f84a51ccd" type="ArchetypeType"/>
+    </assignment>
+    <identifier>app-prod-ops</identifier>
+    <requestable>true</requestable>
+    <riskLevel>high</riskLevel>
+</role>

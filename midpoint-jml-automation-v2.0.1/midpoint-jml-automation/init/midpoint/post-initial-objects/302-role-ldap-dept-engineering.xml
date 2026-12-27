@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="ccd9b9a6-a94e-511d-a065-95462ae1ac56"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>LDAP: dept-engineering</name>
+    <description>Department birthright for Engineering.</description>
+    <displayName>Department: Engineering</displayName>
+    <assignment>
+        <!-- LDAP Group archetype: this role is materialised as cn=dept-engineering,ou=groups -->
+        <targetRef oid="9f4f4f3d-e14d-5076-b10b-c87f84a51ccd" type="ArchetypeType"/>
+    </assignment>
+    <identifier>dept-engineering</identifier>
+    <requestable>false</requestable>
+    <riskLevel>low</riskLevel>
+</role>

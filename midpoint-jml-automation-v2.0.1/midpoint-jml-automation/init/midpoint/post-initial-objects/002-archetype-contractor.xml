@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Auxiliary archetype assigned from HR worker_type=contractor. Narrower birthright than employees. -->
+<archetype oid="b7434a05-bf71-5ebe-8c36-2af1b5d96fe0" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Contractor</name>
+    <description>External contractor. Birthright: directory account + contractors group (no all-staff access), SSO account.</description>
+    <identifier>contractor</identifier>
+    <archetypePolicy>
+        <display>
+            <label>Contractor</label>
+            <pluralLabel>Contractors</pluralLabel>
+            <icon>
+                <cssClass>fa fa-user-clock</cssClass>
+                <color>#ef6c00</color>
+            </icon>
+        </display>
+    </archetypePolicy>
+    <assignment>
+        <assignmentRelation>
+            <holderType>UserType</holderType>
+        </assignmentRelation>
+    </assignment>
+    <inducement>
+        <description>Birthright: contractors group (implies the directory account)</description>
+        <targetRef oid="c4567374-e0a4-5e71-8a3d-0c8d34abdc56" type="RoleType"/>
+    </inducement>
+    <inducement>
+        <description>Birthright: single sign-on account in Keycloak</description>
+        <targetRef oid="e6a6e5c4-56c2-4f9c-9c13-8955dfdc54d7" type="RoleType"/>
+    </inducement>
+    <archetypeType>auxiliary</archetypeType>
+</archetype>

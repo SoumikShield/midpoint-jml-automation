@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<task oid="80b49c6c-b2cd-4cd7-9c1b-96bf013ef1db"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Keycloak reconciliation (SSO accounts and realm roles)</name>
+    <description>Compares the Keycloak realm with policy: removes realm roles granted outside governance, disables orphan SSO users for review. Every 30 minutes.</description>
+    <assignment>
+        <targetRef oid="00000000-0000-0000-0000-000000000501" type="ArchetypeType"/>
+    </assignment>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+    <!-- Imported suspended; tools/mpctl.py bootstrap runs them in the right order, then resumes the schedule -->
+    <executionState>suspended</executionState>
+    <schedule>
+        <recurrence>recurring</recurrence>
+        <interval>1800</interval>
+    </schedule>
+    <activity>
+        <work>
+            <reconciliation>
+                <resourceObjects>
+                    <resourceRef oid="b4b98dcf-ce46-4405-ba33-176e483ca057"/>
+                    <kind>account</kind>
+                    <intent>default</intent>
+                </resourceObjects>
+            </reconciliation>
+        </work>
+    </activity>
+</task>

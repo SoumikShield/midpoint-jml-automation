@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soumik · Identity &amp; Access Management</title>
+<meta name="description" content="Identity and access management engineer. Portfolio: an identity governance lab that automates Joiner, Mover and Leaver access with midPoint across OpenLDAP, PostgreSQL and Keycloak.">
+<meta property="og:title" content="Soumik · Identity &amp; Access Management">
+<meta property="og:description" content="Joiner / Mover / Leaver automation with midPoint across a directory, an ERP database and SSO, with SoD, approvals, access reviews and 80 automated tests.">
+<meta property="og:image" content="https://soumikshield.github.io/assets/architecture.png">
+<meta property="og:url" content="https://soumikshield.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+
+<script>
+/* ------------------------------------------------------------------
+   Edit these values. Leave a value empty ("") to hide that link.
+   ------------------------------------------------------------------ */
+const SITE = {
+  name:      "Soumik",                       // add your surname, e.g. "Soumik Das"
+  role:      "Identity & Access Management engineer",
+  location:  "India",                        // e.g. "Kolkata, India"
+  email:     "",                             // e.g. "you@example.com"
+  linkedin:  "",                             // e.g. "https://www.linkedin.com/in/your-profile"
+  github:    "https://github.com/SoumikShield",
+  resume:    "",                             // e.g. "resume.pdf" (put the file next to index.html)
+  video:     "",                             // demo video link, e.g. "https://youtu.be/..."
+  repo:      "https://github.com/SoumikShield/midpoint-jml-automation",
+};
+</script>
+
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo-var.woff2") format("woff2-variations"), url("assets/fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --paper: #edf0f4;
+  --card: #ffffff;
+  --ink: #0f1b33;
+  --muted: #4f5b72;
+  --rule: #cbd3de;
+  --accent: #2346c9;
+  --accent-ink: #ffffff;
+  --add: #1f7a4d;   --add-bg: #e2f1e9;
+  --del: #b3261e;   --del-bg: #fbe8e6;
+  --off: #6b7385;   --off-bg: #e6e9ef;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --wide: "wdth" 118;
+  --max: 1120px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 12px; }
+.skip:focus { left: 8px; }
+
+/* ---------- header ---------- */
+.top { padding: 22px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font-weight: 800; font-variation-settings: var(--wide); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.95rem; }
+.nav a { color: var(--ink); text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+/* ---------- hero ---------- */
+.hero { padding-top: 56px; padding-bottom: 40px; }
+.hero h1 {
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  font-size: clamp(2.3rem, 5.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0 0 28px;
+  max-width: 17ch;
+}
+.hero p.lead { font-size: 1.22rem; color: var(--muted); max-width: 58ch; margin: 0 0 30px; }
+.hero p.lead strong { color: var(--ink); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block; padding: 12px 20px; border-radius: 6px; font-weight: 600; text-decoration: none;
+  border: 2px solid var(--ink); color: var(--ink); background: transparent; font-size: 0.98rem;
+}
+.btn.primary { background: var(--ink); color: #fff; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* ---------- sections ---------- */
+section { padding: 64px 0; }
+h2 {
+  font-variation-settings: var(--wide);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+}
+h3 { font-weight: 700; font-size: 1.12rem; margin: 0 0 6px; }
+.intro { color: var(--muted); max-width: 64ch; margin: 0 0 32px; }
+
+/* ---------- lifecycle demo (the one bold piece) ---------- */
+.demo {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  overflow: hidden;
+}
+.steps { margin: 0; padding: 14px; list-style: none; border-right: 1px solid var(--rule); background: #f6f8fb; counter-reset: step; }
+.steps button {
+  width: 100%; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline;
+  text-align: left; padding: 12px 12px; border: 0; border-radius: 8px; background: transparent;
+  font: inherit; color: var(--ink); cursor: pointer;
+}
+.steps button .n { font-variation-settings: var(--wide); font-weight: 800; color: var(--muted); font-size: 0.95rem; }
+.steps button .t { font-weight: 600; display: block; line-height: 1.25; }
+.steps button .s { color: var(--muted); font-size: 0.86rem; display: block; line-height: 1.35; margin-top: 2px; }
+.steps button:hover { background: #e9edf4; }
+.steps button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.steps button[aria-selected="true"] .n, .steps button[aria-selected="true"] .s { color: #c3cbe0; }
+
+.panel { padding: 30px 32px 32px; min-width: 0; }
+.who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px; }
+.who .name { font-variation-settings: var(--wide); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.01em; }
+.who .meta { color: var(--muted); font-size: 0.95rem; }
+.change { margin: 0 0 22px; padding: 12px 14px; background: var(--paper); border-radius: 8px; font-size: 0.98rem; }
+.change code { font-family: var(--mono); font-size: 0.86rem; }
+.ent { font-family: var(--mono); font-size: 0.78rem; }
+.systems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sys { border: 1px solid var(--rule); border-radius: 10px; padding: 16px 14px; min-width: 0; }
+.sys h3 { font-size: 1rem; margin: 0; }
+.sys .kind { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; margin-bottom: 12px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status.on { color: var(--add); background: var(--add-bg); }
+.status.off { color: var(--off); background: var(--off-bg); }
+.status.none { color: var(--muted); background: transparent; border: 1px dashed var(--rule); }
+.status.none::before { display: none; }
+.ents { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ent { display: flex; align-items: baseline; gap: 7px; padding: 5px 8px; border-radius: 6px; background: var(--paper); overflow-wrap: anywhere; }
+.ent .mark { font-family: "Archivo", sans-serif; font-weight: 800; width: 1ch; flex: none; }
+.ent.add { background: var(--add-bg); color: var(--add); }
+.ent.del { background: var(--del-bg); color: var(--del); text-decoration: line-through; }
+.ent.kept-off { color: var(--off); }
+.empty { color: var(--muted); font-size: 0.9rem; }
+.outcome { margin: 22px 0 0; padding-left: 14px; border-left: 3px solid var(--accent); max-width: 70ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 0.85rem; margin-top: 14px; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend b { font-weight: 800; }
+.legend .a b { color: var(--add); }
+.legend .d b { color: var(--del); }
+.panel[data-swap] { animation: swap .22s ease-out; }
+@keyframes swap { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .panel[data-swap] { animation: none; } }
+
+/* ---------- project ---------- */
+.project { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; }
+.project p { margin: 0 0 16px; max-width: 64ch; }
+.facts { margin: 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
+.facts dt { font-weight: 700; margin-top: 14px; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 2px 0 0; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font-weight: 600; }
+figure { margin: 40px 0 0; }
+figure img { border-radius: 12px; border: 1px solid var(--rule); background: var(--card); }
+figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; max-width: 75ch; }
+
+/* ---------- skills ---------- */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
+.skills ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.skills li { padding: 7px 0; border-top: 1px solid var(--rule); }
+
+/* ---------- about / contact ---------- */
+.about { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; }
+.about p { margin: 0 0 16px; max-width: 64ch; }
+.contact { list-style: none; padding: 0; margin: 8px 0 0; }
+.contact li { padding: 10px 0; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; }
+.contact li span { color: var(--muted); }
+footer { padding: 36px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 920px) {
+  .demo { grid-template-columns: 1fr; }
+  .steps { border-right: 0; border-bottom: 1px solid var(--rule); display: flex; overflow-x: auto; gap: 4px; padding: 10px; }
+  .steps li { flex: none; }
+  .steps button { width: auto; grid-template-columns: auto auto; padding: 10px 14px; white-space: nowrap; }
+  .steps button .s { display: none; }
+  .systems { grid-template-columns: 1fr; }
+  .project, .about { grid-template-columns: 1fr; gap: 28px; }
+  .skills { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .panel { padding: 22px 18px; }
+  .nav { gap: 14px; }
+  section { padding: 48px 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" data-site="name">Soumik</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#lifecycle">Demo</a>
+      <a href="#project">Project</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a data-needs="resume" data-href="resume" href="#">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <h1>Access that follows people in, across and out of a company.</h1>
+    <p class="lead">I'm <strong data-site="name">Soumik</strong>, an <span data-site="role">Identity &amp; Access Management engineer</span>
+      focused on identity governance: automating joiner, mover and leaver access, designing role models,
+      and enforcing segregation of duties and access reviews, with tests that prove it.</p>
+    <div class="actions">
+      <a class="btn primary" href="#lifecycle">Try the lifecycle demo</a>
+      <a class="btn" data-href="repo" href="https://github.com/SoumikShield/midpoint-jml-automation">Read the code on GitHub</a>
+      <a class="btn" data-needs="video" data-href="video" href="#">Watch the 4-minute demo</a>
+    </div>
+  </div>
+
+  <section id="lifecycle" aria-labelledby="lifecycle-h">
+    <div class="wrap">
+      <h2 id="lifecycle-h">One HR change, three systems updated</h2>
+      <p class="intro">Pick an event from my midPoint lab to see what changed in the directory, the finance ERP database and
+        single sign-on. The people are the lab's fictional storyline workers; the access shown is what its end-to-end tests assert.</p>
+
+      <div class="demo">
+        <ol class="steps" role="tablist" aria-label="Lifecycle events" id="steps"></ol>
+        <div class="panel" role="tabpanel" id="panel" tabindex="0" aria-live="polite"></div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span class="a"><b>+</b> granted by this event</span>
+        <span class="d"><b>−</b> removed by this event</span>
+        <span>grey: kept but unusable while the account is disabled</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="project" aria-labelledby="project-h">
+    <div class="wrap">
+      <h2 id="project-h">midPoint JML Automation</h2>
+      <div class="project">
+        <div>
+          <p>When people join, change jobs, go on leave or leave, their access in every system has to follow them, without
+            manual tickets, toxic role combinations or forgotten accounts.</p>
+          <p>In this lab an HR feed of 275 people at a fictional company drives <a href="https://evolveum.com/midpoint/">Evolveum midPoint</a>.
+            midPoint provisions and removes access in OpenLDAP, in a PostgreSQL finance ERP (as real database login roles)
+            and in Keycloak single sign-on. Privileged requests go to the requester's line manager, then to security.
+            Reconciliation reverts changes made outside midPoint and disables orphan accounts for review.</p>
+          <p>Every push runs a three-stage GitHub Actions pipeline. The end-to-end stage starts the whole lab and checks that
+            all 277 identities have exactly the access the role model says, in all three systems.</p>
+          <div class="links">
+            <a data-href="repo" href="https://github.com/SoumikShield/midpoint-jml-automation">Source code</a>
+            <a href="https://github.com/SoumikShield/midpoint-jml-automation/actions/workflows/ci.yml">CI runs and test evidence</a>
+            <a href="https://github.com/SoumikShield/midpoint-jml-automation/blob/main/docs/sailpoint-comparison.md">SailPoint concept map</a>
+            <a data-needs="video" data-href="video" href="#">Demo video</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Scope</dt><dd>277 identities, 5 departments, 13 job roles, contractors and line managers</dd>
+          <dt>Targets</dt><dd>OpenLDAP directory, PostgreSQL ERP, Keycloak SSO</dd>
+          <dt>Governance</dt><dd>Segregation of duties, two-stage approvals, quarterly and privileged access reviews, orphan handling</dd>
+          <dt>Testing</dt><dd>80 automated tests: 49 offline, 7 contract tests against real PostgreSQL and Keycloak, 24 end-to-end</dd>
+          <dt>Built with</dt><dd>midPoint 4.11, Groovy, Python, Docker Compose, GitHub Actions, Power BI data model</dd>
+        </dl>
+      </div>
+
+      <figure>
+        <img src="assets/architecture.png" width="1280" height="640" loading="lazy"
+             alt="Architecture: an HR feed of 275 workers flows into midPoint 4.11, which applies RBAC, segregation of duties, approvals, access certifications and reconciliation, and provisions OpenLDAP, a PostgreSQL ERP and Keycloak SSO.">
+        <figcaption>How the pieces fit: HR is the source of truth, midPoint decides, three systems carry out the decision.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/dashboard.png" width="1760" height="1100" loading="lazy"
+             alt="IAM dashboard overview: 277 identities, 100% policy compliance, 99.7% provisioning success, 5 orphan accounts all disabled, 0 SoD violations with 1 request blocked, and 86.7% review completion, with charts of lifecycle by department, accounts per system, access origin and review decisions.">
+        <figcaption>The reporting export behind an IAM dashboard, rendered from the project's simulated sample dataset.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 id="skills-h">Skills</h2>
+      <p class="intro">Each of these is used in the project above, so you can check the work behind it.</p>
+      <div class="skills">
+        <div>
+          <h3>Identity governance</h3>
+          <ul>
+            <li>Joiner / Mover / Leaver automation</li>
+            <li>RBAC role modelling</li>
+            <li>Segregation of duties</li>
+            <li>Access requests and approvals</li>
+            <li>Access certification and remediation</li>
+            <li>Reconciliation and orphan accounts</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Platforms and protocols</h3>
+          <ul>
+            <li>Evolveum midPoint</li>
+            <li>LDAP and LDAPS (OpenLDAP)</li>
+            <li>Keycloak SSO and OIDC clients</li>
+            <li>PostgreSQL roles and grants</li>
+            <li>ConnId connectors</li>
+            <li>SailPoint IdentityIQ / ISC concepts</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Engineering</h3>
+          <ul>
+            <li>Python and Groovy</li>
+            <li>pytest and end-to-end testing</li>
+            <li>Docker Compose</li>
+            <li>GitHub Actions CI</li>
+            <li>Least privilege and secret handling</li>
+            <li>Reporting data models for Power BI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap about">
+      <div>
+        <h2 id="contact-h">About and contact</h2>
+        <p>I'm looking for roles in identity and access management and identity governance, such as IAM engineer, IGA analyst
+          or SailPoint developer. I like work where access decisions are automated, explainable and tested.</p>
+        <p>The fastest way to see how I work is the <a data-href="repo" href="https://github.com/SoumikShield/midpoint-jml-automation">project repository</a>:
+          design notes, configuration and tests are all there.</p>
+      </div>
+      <ul class="contact">
+        <li data-needs="email"><span>Email</span><a data-href="email" href="#">email</a></li>
+        <li data-needs="linkedin"><span>LinkedIn</span><a data-href="linkedin" href="#">LinkedIn profile</a></li>
+        <li data-needs="github"><span>GitHub</span><a data-href="github" href="#">github.com/SoumikShield</a></li>
+        <li data-needs="resume"><span>Résumé</span><a data-href="resume" href="#">Download (PDF)</a></li>
+        <li data-needs="location"><span>Based in</span><b data-site="location" style="font-weight:600"></b></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">All people and companies in the demo are fictional. Built as a single static page on GitHub Pages.</div>
+</footer>
+
+<script>
+/* ---------- fill in the SITE values ---------- */
+(function () {
+  document.querySelectorAll("[data-site]").forEach(el => {
+    const v = SITE[el.dataset.site];
+    if (v) el.textContent = v;
+  });
+  document.querySelectorAll("[data-needs]").forEach(el => {
+    if (!SITE[el.dataset.needs]) el.remove();
+  });
+  document.querySelectorAll("[data-href]").forEach(el => {
+    const key = el.dataset.href, v = SITE[key];
+    if (!v) return;
+    el.href = key === "email" ? "mailto:" + v : v;
+    if (key === "email") el.textContent = v;
+    if (key === "linkedin" || key === "github") el.textContent = v.replace(/^https?:\/\/(www\.)?/, "");
+  });
+  document.title = SITE.name + " · Identity & Access Management";
+})();
+
+/* ---------- lifecycle demo data (from the lab's scenarios and access model) ---------- */
+const N = (name) => ({ s: "keep", name });
+const A = (name) => ({ s: "add", name });
+const D = (name) => ({ s: "del", name });
+const STEPS = [
+  {
+    title: "Joiner", sub: "Pooja Sharma is hired",
+    person: "Pooja Sharma", meta: "Software Engineer · Engineering · reports to Daniel Okafor",
+    change: 'New HR row. Username <code>psharma</code> is taken by Priya Sharma, so midPoint generates <code>psharma2</code>.',
+    systems: [
+      { st: "on",   label: "Account created", ents: [A("all-staff"), A("dept-engineering"), A("app-git-developers")] },
+      { st: "none", label: "No account", ents: [], note: "Engineers get no ERP access" },
+      { st: "on",   label: "Account created", ents: [A("jira-user")] },
+    ],
+    outcome: "One HR row gives a new starter a directory account, birthright and job groups, and SSO to Jira in a single run. No ticket."
+  },
+  {
+    title: "Mover", sub: "Mei Tanaka is promoted",
+    person: "Mei Tanaka", meta: "Finance · Accountant → Finance Manager",
+    change: 'HR changes <code>job_code</code> from <code>ACC</code> to <code>FINMGR</code>.',
+    systems: [
+      { st: "on", label: "Enabled, unchanged", ents: [N("all-staff"), N("dept-finance")] },
+      { st: "on", label: "Role swapped", ents: [D("erp_ap_clerk"), A("erp_payment_approver")] },
+      { st: "on", label: "Enabled, unchanged", ents: [], note: "SSO account only, no app roles" },
+    ],
+    outcome: "The old ERP role is revoked and the new one granted in the same database transaction, so Mei never holds both invoice entry and payment approval, not even for a moment."
+  },
+  {
+    title: "Blocked request", sub: "Segregation of duties",
+    person: "Mei Tanaka", meta: "Finance Manager · request for the Accountant role",
+    change: 'Someone requests the <code>Accountant</code> job role for Mei.',
+    systems: [
+      { st: "on", label: "No change", ents: [N("all-staff"), N("dept-finance")] },
+      { st: "on", label: "No change", ents: [N("erp_payment_approver")] },
+      { st: "on", label: "No change", ents: [], note: "SSO account only, no app roles" },
+    ],
+    outcome: "Rejected by policy: Accountant and Finance Manager are a toxic pair. The control is preventive, so the SoD violations report stays at zero."
+  },
+  {
+    title: "Approval", sub: "Privileged access request",
+    person: "Priya Sharma", meta: "Software Engineer · Engineering · reports to Daniel Okafor",
+    change: 'Request for <code>priv-prod-db-admin</code> (production database administrator).',
+    systems: [
+      { st: "on",   label: "Pending approval", ents: [N("all-staff"), N("dept-engineering"), N("app-git-developers")], note: "priv-prod-db-admin is added only after both approvals" },
+      { st: "none", label: "No account", ents: [] },
+      { st: "on",   label: "No change", ents: [N("jira-user")] },
+    ],
+    outcome: "Stage 1 goes to Priya's own line manager, Daniel Okafor, taken from the HR manager_id. Stage 2 goes to the security officer. Nothing is granted until both approve."
+  },
+  {
+    title: "Leave of absence", sub: "Sofia Rossi goes on leave",
+    person: "Sofia Rossi", meta: "Sales Representative · Sales",
+    change: 'HR sets <code>status</code> to <code>leave</code>. The identity becomes suspended.',
+    systems: [
+      { st: "off",  label: "Disabled", ents: [N("all-staff"), N("dept-sales")], off: true },
+      { st: "none", label: "No account", ents: [] },
+      { st: "off",  label: "Disabled", ents: [N("crm-user")], off: true },
+    ],
+    outcome: "She can't sign in anywhere, but her access is kept, so her return is instant and nothing has to be re-requested."
+  },
+  {
+    title: "Leaver", sub: "Lucas Moreau leaves",
+    person: "Lucas Moreau", meta: "Finance Manager · Finance",
+    change: 'HR sets <code>status</code> to <code>terminated</code>. The identity is archived.',
+    systems: [
+      { st: "off", label: "Disabled", ents: [D("all-staff"), D("dept-finance")] },
+      { st: "off", label: "Login disabled", ents: [D("erp_payment_approver")], note: "PostgreSQL login loses LOGIN and its role" },
+      { st: "off", label: "Disabled", ents: [], note: "SSO account disabled" },
+    ],
+    outcome: "Every account is disabled and stripped of access at once, and deleted automatically after 30 days. The identity and its history stay for audit."
+  },
+  {
+    title: "Return", sub: "Sofia comes back",
+    person: "Sofia Rossi", meta: "Sales Representative · Sales",
+    change: 'HR sets <code>status</code> back to <code>active</code>.',
+    systems: [
+      { st: "on",   label: "Re-enabled", ents: [N("all-staff"), N("dept-sales")] },
+      { st: "none", label: "No account", ents: [] },
+      { st: "on",   label: "Re-enabled", ents: [N("crm-user")] },
+    ],
+    outcome: "Accounts are re-enabled with exactly the access she had before her leave."
+  },
+];
+const SYSTEMS = [
+  { name: "Directory", kind: "OpenLDAP groups" },
+  { name: "Finance ERP", kind: "PostgreSQL login role" },
+  { name: "Single sign-on", kind: "Keycloak realm roles" },
+];
+
+const stepsEl = document.getElementById("steps");
+const panel = document.getElementById("panel");
+const esc = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+STEPS.forEach((s, i) => {
+  const li = document.createElement("li");
+  li.setAttribute("role", "presentation");
+  li.innerHTML = `<button role="tab" id="tab-${i}" aria-controls="panel" aria-selected="false" tabindex="-1">
+      <span class="n">${i + 1}</span><span><span class="t">${esc(s.title)}</span><span class="s">${esc(s.sub)}</span></span></button>`;
+  stepsEl.appendChild(li);
+});
+const tabs = [...stepsEl.querySelectorAll("[role=tab]")];
+
+function render(i) {
+  const s = STEPS[i];
+  tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
+  panel.setAttribute("aria-labelledby", "tab-" + i);
+  const sys = s.systems.map((x, k) => {
+    const ents = x.ents.map(e => {
+      const cls = e.s === "add" ? "add" : e.s === "del" ? "del" : (x.off ? "kept-off" : "");
+      const mark = e.s === "add" ? "+" : e.s === "del" ? "−" : "";
+      const sr = e.s === "add" ? " (granted)" : e.s === "del" ? " (removed)" : (x.off ? " (kept, unusable)" : "");
+      return `<li class="ent ${cls}"><span class="mark" aria-hidden="true">${mark}</span>${esc(e.name)}<span class="visually-hidden" style="position:absolute;left:-9999px">${sr}</span></li>`;
+    }).join("");
+    const body = ents ? `<ul class="ents">${ents}</ul>` : "";
+    const note = x.note ? `<p class="empty" style="margin:${ents ? "10px" : "0"} 0 0">${esc(x.note)}</p>` : "";
+    return `<div class="sys"><h3>${SYSTEMS[k].name}</h3><p class="kind">${SYSTEMS[k].kind}</p>
+      <span class="status ${x.st}">${esc(x.label)}</span>${body}${note}</div>`;
+  }).join("");
+  panel.innerHTML = `<div class="who"><span class="name">${esc(s.person)}</span><span class="meta">${esc(s.meta)}</span></div>
+    <p class="change">${s.change}</p><div class="systems">${sys}</div><p class="outcome">${esc(s.outcome)}</p>`;
+  panel.removeAttribute("data-swap"); void panel.offsetWidth; panel.setAttribute("data-swap", "");
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => render(i));
+  t.addEventListener("keydown", e => {
+    const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (k === undefined && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault();
+    const cur = tabs.indexOf(document.activeElement);
+    const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (cur + k + tabs.length) % tabs.length;
+    tabs[next].focus(); render(next);
+  });
+});
+render(0);
+</script>
+</body>
+</html>

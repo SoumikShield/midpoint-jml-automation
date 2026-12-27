@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Application roles for targets other than the directory (ERP database, Keycloak SSO). Each role carries
+  its own construction (account + entitlement value) on the application's resource. The archetype only
+  classifies them; it adds no access by itself.
+-->
+<archetype oid="67f5d4ac-7fe2-4647-ab25-1e60c87eac15" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Application Role</name>
+    <description>Entitlement in a business application (ERP, SSO apps), provisioned through that application's resource.</description>
+    <archetypePolicy>
+        <display>
+            <label>Application role</label>
+            <pluralLabel>Application roles</pluralLabel>
+            <icon>
+                <cssClass>fa fa-cubes</cssClass>
+                <color>#ad1457</color>
+            </icon>
+        </display>
+    </archetypePolicy>
+    <assignment>
+        <assignmentRelation>
+            <holderType>RoleType</holderType>
+        </assignmentRelation>
+    </assignment>
+    <archetypeType>structural</archetypeType>
+</archetype>

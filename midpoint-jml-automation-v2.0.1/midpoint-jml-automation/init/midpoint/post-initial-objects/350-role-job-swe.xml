@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="80d3256b-3491-549f-8cf6-bfb750672966"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Job: Software Engineer</name>
+    <description>Business role for HR job code SWE. Assigned automatically from HR; requestable for temporary cover.</description>
+    <displayName>Software Engineer</displayName>
+    <assignment>
+        <targetRef oid="1ce8643f-d86b-5cad-a2a6-d9c211f3c4ea" type="ArchetypeType"/>
+    </assignment>
+    <inducement>
+        <targetRef oid="3b129b59-4bd9-5b4f-ad48-067916d834cd" type="RoleType"/>  <!-- Git: Developer (LDAP) -->
+    </inducement>
+    <inducement>
+        <targetRef oid="0a04bce7-4664-414d-8bdb-8989d8f99178" type="RoleType"/>  <!-- Jira: User (Keycloak) -->
+    </inducement>
+    <identifier>SWE</identifier>
+    <requestable>true</requestable>
+    <riskLevel>medium</riskLevel>
+</role>

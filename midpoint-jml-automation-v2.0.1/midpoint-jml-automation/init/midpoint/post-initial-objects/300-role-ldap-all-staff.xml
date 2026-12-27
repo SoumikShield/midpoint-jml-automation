@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="23935217-b7d5-5216-9941-c072a3018afa"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>LDAP: all-staff</name>
+    <description>Birthright for every employee: intranet, mail lists, wiki.</description>
+    <displayName>All staff</displayName>
+    <assignment>
+        <!-- LDAP Group archetype: this role is materialised as cn=all-staff,ou=groups -->
+        <targetRef oid="9f4f4f3d-e14d-5076-b10b-c87f84a51ccd" type="ArchetypeType"/>
+    </assignment>
+    <identifier>all-staff</identifier>
+    <requestable>false</requestable>
+    <riskLevel>low</riskLevel>
+</role>

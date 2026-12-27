@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="e622afd4-ef5e-4e45-ad9c-1c11395f753d"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Job: Systems Administrator</name>
+    <description>Business role for HR job code SYSADM. Assigned automatically from HR; requestable for temporary cover.</description>
+    <displayName>Systems Administrator</displayName>
+    <assignment>
+        <targetRef oid="1ce8643f-d86b-5cad-a2a6-d9c211f3c4ea" type="ArchetypeType"/>
+    </assignment>
+    <inducement>
+        <targetRef oid="78a22146-6752-5627-a4b6-71538eab64b4" type="RoleType"/>  <!-- Production: Operator (LDAP) -->
+    </inducement>
+    <inducement>
+        <targetRef oid="0a04bce7-4664-414d-8bdb-8989d8f99178" type="RoleType"/>  <!-- Jira: User (Keycloak) -->
+    </inducement>
+    <identifier>SYSADM</identifier>
+    <requestable>true</requestable>
+    <riskLevel>high</riskLevel>
+</role>

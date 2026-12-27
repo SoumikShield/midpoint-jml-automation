@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="85ffcde9-6860-4be0-829f-502ebcd73acf"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3">
+    <name>Keycloak: hris-user</name>
+    <description>Access to employee records in the HR information system (PII).</description>
+    <displayName>HRIS: User</displayName>
+    <assignment>
+        <!-- Application Role archetype (classification only) -->
+        <targetRef oid="67f5d4ac-7fe2-4647-ab25-1e60c87eac15" type="ArchetypeType"/>
+    </assignment>
+    <inducement>
+        <description>SSO account with realm role hris-user</description>
+        <construction>
+            <resourceRef oid="b4b98dcf-ce46-4405-ba33-176e483ca057" type="ResourceType"/>
+            <kind>account</kind>
+            <intent>default</intent>
+            <attribute>
+                <ref>ri:realmRoles</ref>
+                <outbound>
+                    <name>realm-role-hris-user</name>
+                    <strength>strong</strength>
+                    <expression>
+                        <value>hris-user</value>
+                    </expression>
+                </outbound>
+            </attribute>
+        </construction>
+    </inducement>
+    <identifier>hris-user</identifier>
+    <requestable>true</requestable>
+    <riskLevel>high</riskLevel>
+</role>

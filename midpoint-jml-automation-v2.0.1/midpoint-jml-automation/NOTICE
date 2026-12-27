@@ -1,0 +1,16 @@
+This project includes files derived from Evolveum midpoint-samples
+(https://github.com/Evolveum/midpoint-samples), licensed under the Apache License 2.0
+(http://www.apache.org/licenses/LICENSE-2.0):
+
+  init/ldap/schema/midpoint.schema   - midPointPerson auxiliary object class (Copyright (c) 2015 Evolveum)
+  init/ldap/ldif/001-memberOf.ldif   - OpenLDAP memberOf overlay configuration
+
+Configuration patterns (LDAP resource association, Docker Compose layout) follow the
+Evolveum samples and documentation for midPoint 4.11.
+
+The Keycloak connector (jp.openstandia.connector:connector-keycloak, Apache License 2.0,
+https://github.com/openstandia/connector-keycloak) is NOT redistributed in this repository; it is
+downloaded from Maven Central by tools/get_connectors.py and verified against a pinned SHA-256.
+
+midPoint is a trademark of Evolveum, s.r.o. Keycloak is a trademark of the Keycloak project / Red Hat. This project is not affiliated with Evolveum,
+SailPoint, Red Hat or OpenStandia. GlobalTech Solutions and every person in the data are fictional.

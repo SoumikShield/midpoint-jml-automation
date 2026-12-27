@@ -1,0 +1,17 @@
+{
+  "name": "GlobalTech midPoint JML lab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+  "postCreateCommand": "pip install -r requirements-dev.txt",
+  "forwardPorts": [8080, 8180],
+  "portsAttributes": {
+    "8080": { "label": "midPoint", "onAutoForward": "notify" },
+    "8180": { "label": "Keycloak", "onAutoForward": "silent" }
+  }
+}

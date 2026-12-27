@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Keycloak (realm "globaltech"): single sign-on for the SaaS-style applications (Jira, CRM, HRIS).
+
+  * Connector: openstandia connector-keycloak 2.0.0 (ConnId, Apache 2.0). Not bundled with midPoint;
+    `make connectors` downloads it from Maven Central and verifies its SHA-256 before it is mounted
+    into midPoint's icf-connectors directory.
+  * Authentication: OAuth2 client credentials of the confidential client "midpoint-provisioner" in the
+    globaltech realm. Its service account holds only view/query/manage-users, query-groups and
+    view-realm (no realm-admin, no access to the master realm). The secret is a midPoint constant
+    (MP_SET_midpoint_constants_keycloakClientSecret) supplied from .env.
+  * Accounts: every worker gets an SSO account as birthright (role "Keycloak: SSO account").
+    Application access is a set of realm roles (ri:realmRoles), contributed by the application roles
+    330-335. Realm roles granted directly in Keycloak are removed on reconciliation, except the
+    realm's own default-roles-* composite.
+  * Leave of absence: user disabled, roles kept. Leaver: disabled and all app roles removed at once,
+    deleted after 30 days.
+  * Existing users that match an HR identity by username are linked and then governed (excess roles
+    are removed). Users without an owner are disabled for review.
+-->
+<resource oid="b4b98dcf-ce46-4405-ba33-176e483ca057"
+          xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:icfc="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/connector-schema-3"
+          xmlns:mr="http://prism.evolveum.com/xml/ns/public/matching-rule-3">
+
+    <name>Keycloak SSO (globaltech realm)</name>
+    <description>Keycloak realm "globaltech": SSO accounts and application realm roles.</description>
+
+    <connectorRef type="ConnectorType">
+        <filter>
+            <q:text>connectorType = "jp.openstandia.connector.keycloak.KeycloakConnector"</q:text>
+        </filter>
+    </connectorRef>
+
+    <connectorConfiguration>
+        <icfc:resultsHandlerConfiguration>
+            <icfc:enableNormalizingResultsHandler>false</icfc:enableNormalizingResultsHandler>
+            <icfc:enableFilteredResultsHandler>false</icfc:enableFilteredResultsHandler>
+            <icfc:enableAttributesToGetSearchResultsHandler>false</icfc:enableAttributesToGetSearchResultsHandler>
+        </icfc:resultsHandlerConfiguration>
+        <icfc:configurationProperties
+                xmlns:kc="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/bundle/jp.openstandia.connector.connector-keycloak/jp.openstandia.connector.keycloak.KeycloakConnector">
+            <kc:serverUrl>http://keycloak:8080</kc:serverUrl>
+            <kc:clientId>midpoint-provisioner</kc:clientId>
+            <kc:clientSecret>
+                <expression>
+                    <const>keycloakClientSecret</const>
+                </expression>
+            </kc:clientSecret>
+            <kc:realmName>globaltech</kc:realmName>
+            <kc:targetRealmName>globaltech</kc:targetRealmName>
+            <kc:queryPageSize>100</kc:queryPageSize>
+            <kc:httpConnectTimeoutInMilliseconds>10000</kc:httpConnectTimeoutInMilliseconds>
+            <kc:httpReadTimeoutInMilliseconds>30000</kc:httpReadTimeoutInMilliseconds>
+        </icfc:configurationProperties>
+    </connectorConfiguration>
+
+    <schema>
+        <generationConstraints>
+            <!-- Only users are managed; realm roles are referenced by name -->
+            <generateObjectClass>ri:user</generateObjectClass>
+        </generationConstraints>
+    </schema>
+
+    <schemaHandling>
+        <objectType>
+            <kind>account</kind>
+            <intent>default</intent>
+            <displayName>SSO account</displayName>
+            <default>true</default>
+            <delineation>
+                <objectClass>ri:user</objectClass>
+            </delineation>
+            <focus>
+                <type>UserType</type>
+            </focus>
+
+            <attribute>
+                <ref>ri:username</ref>
+                <displayName>Username</displayName>
+                <matchingRule>mr:stringIgnoreCase</matchingRule>
+                <outbound>
+                    <name>kc-username</name>
+                    <strength>strong</strength>
+                    <source>
+                        <path>$focus/name</path>
+                    </source>
+                </outbound>
+                <inbound>
+                    <!-- Correlation only: pre-existing Keycloak users are matched to identities by username -->
+                    <name>kc-username-for-correlation</name>
+                    <target>
+                        <path>$focus/name</path>
+                    </target>
+                    <evaluationPhases>
+                        <include>beforeCorrelation</include>
+                        <exclude>clockwork</exclude>
+                    </evaluationPhases>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:email</ref>
+                <displayName>E-mail</displayName>
+                <matchingRule>mr:stringIgnoreCase</matchingRule>
+                <outbound>
+                    <name>kc-email</name>
+                    <strength>strong</strength>
+                    <source>
+                        <path>$focus/emailAddress</path>
+                    </source>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:emailVerified</ref>
+                <outbound>
+                    <name>kc-email-verified</name>
+                    <description>Addresses come from HR, not from self-registration</description>
+                    <strength>weak</strength>
+                    <expression>
+                        <value>true</value>
+                    </expression>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:firstName</ref>
+                <displayName>First name</displayName>
+                <outbound>
+                    <name>kc-first-name</name>
+                    <strength>strong</strength>
+                    <source>
+                        <path>$focus/givenName</path>
+                    </source>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:lastName</ref>
+                <displayName>Last name</displayName>
+                <outbound>
+                    <name>kc-last-name</name>
+                    <strength>strong</strength>
+                    <source>
+                        <path>$focus/familyName</path>
+                    </source>
+                </outbound>
+            </attribute>
+            <attribute>
+                <ref>ri:realmRoles</ref>
+                <displayName>Realm roles</displayName>
+                <description>
+                    Contributed by the Keycloak application roles (330-335). Roles granted directly in Keycloak
+                    are removed on reconciliation; the realm's default-roles-* composite is left alone.
+                </description>
+                <tolerant>false</tolerant>
+                <tolerantValuePattern>default-roles-.*</tolerantValuePattern>
+                <fetchStrategy>explicit</fetchStrategy>
+            </attribute>
+
+            <correlation>
+                <correlators>
+                    <items>
+                        <name>kc-correlate-by-username</name>
+                        <item>
+                            <ref>name</ref>
+                        </item>
+                    </items>
+                </correlators>
+            </correlation>
+
+            <activation>
+                <administrativeStatus>
+                    <outbound/>
+                </administrativeStatus>
+                <delayedDelete>
+                    <deleteAfter>P30D</deleteAfter>
+                </delayedDelete>
+            </activation>
+
+            <synchronization>
+                <reaction>
+                    <name>kc-linked-synchronize</name>
+                    <situation>linked</situation>
+                    <actions>
+                        <synchronize/>
+                    </actions>
+                </reaction>
+                <reaction>
+                    <name>kc-unlinked-link</name>
+                    <description>Pre-existing Keycloak user of a known worker (same username): link, then govern</description>
+                    <situation>unlinked</situation>
+                    <actions>
+                        <link/>
+                    </actions>
+                </reaction>
+                <reaction>
+                    <name>kc-orphan-disable</name>
+                    <description>SSO user with no owner identity: disable and keep for review</description>
+                    <situation>unmatched</situation>
+                    <actions>
+                        <inactivateResourceObject/>
+                    </actions>
+                </reaction>
+                <reaction>
+                    <name>kc-deleted-recreate</name>
+                    <situation>deleted</situation>
+                    <actions>
+                        <synchronize/>
+                    </actions>
+                </reaction>
+            </synchronization>
+        </objectType>
+    </schemaHandling>
+
+    <projection>
+        <assignmentPolicyEnforcement>full</assignmentPolicyEnforcement>
+    </projection>
+</resource>

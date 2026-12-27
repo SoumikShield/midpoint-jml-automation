@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="8a446252-af34-41f9-a2af-8900fdc370ff"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Job: Financial Analyst</name>
+    <description>Business role for HR job code FINANL. Assigned automatically from HR; requestable for temporary cover.</description>
+    <displayName>Financial Analyst</displayName>
+    <assignment>
+        <targetRef oid="1ce8643f-d86b-5cad-a2a6-d9c211f3c4ea" type="ArchetypeType"/>
+    </assignment>
+    <inducement>
+        <targetRef oid="04c34109-8a5c-4458-a7df-7448d39c1801" type="RoleType"/>  <!-- ERP: Viewer (PostgreSQL) -->
+    </inducement>
+    <identifier>FINANL</identifier>
+    <requestable>true</requestable>
+    <riskLevel>medium</riskLevel>
+</role>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- No password in this file: `tools/mpctl.py bootstrap` sets SECOPS_PASSWORD from .env (git-ignored). -->
+<user oid="5e7c0000-0000-4000-8000-000000000501"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+      xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <name>secops</name>
+    <description>Security officer: second-stage approver for privileged access and reviewer of the privileged-access certification. Not an HR identity.</description>
+    <assignment>
+        <!-- built-in End User role: self-service, work items, certification decisions -->
+        <targetRef oid="00000000-0000-0000-0000-000000000008" type="RoleType"/>
+    </assignment>
+    <activation>
+        <administrativeStatus>enabled</administrativeStatus>
+    </activation>
+    <fullName>Security Officer</fullName>
+    <givenName>Security</givenName>
+    <familyName>Officer</familyName>
+</user>

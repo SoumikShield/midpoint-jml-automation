@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="e6a6e5c4-56c2-4f9c-9c13-8955dfdc54d7"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3">
+    <name>Keycloak: sso-account</name>
+    <description>Birthright single sign-on account in the globaltech realm (induced by the Employee and Contractor archetypes).</description>
+    <displayName>SSO: Account</displayName>
+    <assignment>
+        <!-- Application Role archetype (classification only) -->
+        <targetRef oid="67f5d4ac-7fe2-4647-ab25-1e60c87eac15" type="ArchetypeType"/>
+    </assignment>
+    <inducement>
+        <description>SSO account</description>
+        <construction>
+            <resourceRef oid="b4b98dcf-ce46-4405-ba33-176e483ca057" type="ResourceType"/>
+            <kind>account</kind>
+            <intent>default</intent>
+        </construction>
+    </inducement>
+    <identifier>sso-account</identifier>
+    <requestable>false</requestable>
+    <riskLevel>low</riskLevel>
+</role>

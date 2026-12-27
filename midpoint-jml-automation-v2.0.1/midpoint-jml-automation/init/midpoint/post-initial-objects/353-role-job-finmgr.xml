@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="c82a0943-b46b-58ed-abc3-972d0e7dd56e"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Job: Finance Manager</name>
+    <description>Business role for HR job code FINMGR. Assigned automatically from HR; requestable for temporary cover.</description>
+    <displayName>Finance Manager</displayName>
+    <assignment>
+        <targetRef oid="1ce8643f-d86b-5cad-a2a6-d9c211f3c4ea" type="ArchetypeType"/>
+    </assignment>
+    <assignment>
+        <!-- Segregation of duties: may not be held together with "Accountant" -->
+        <policyRule>
+            <name>sod-accountant-vs-finance-manager</name>
+            <policyConstraints>
+                <exclusion>
+                    <targetRef oid="985e9572-8ae5-51e9-bb2d-30baccb6721f" type="RoleType"/>
+                </exclusion>
+            </policyConstraints>
+            <policyActions>
+                <enforcement/>
+            </policyActions>
+        </policyRule>
+    </assignment>
+    <inducement>
+        <targetRef oid="98c742d8-5132-4a6e-aba9-c054ec4e42b7" type="RoleType"/>  <!-- ERP: Payment Approver (PostgreSQL) -->
+    </inducement>
+    <identifier>FINMGR</identifier>
+    <requestable>true</requestable>
+    <riskLevel>high</riskLevel>
+</role>

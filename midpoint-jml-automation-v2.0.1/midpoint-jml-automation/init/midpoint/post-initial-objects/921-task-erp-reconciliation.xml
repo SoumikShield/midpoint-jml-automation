@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<task oid="0f3ebf97-9e79-48d0-b3c5-efd83243db70"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>ERP reconciliation (orphan accounts and drift)</name>
+    <description>Compares the Finance ERP account table with policy: restores app_role / status drift, disables orphan accounts for review, re-creates deleted entitled accounts. Every 30 minutes.</description>
+    <assignment>
+        <targetRef oid="00000000-0000-0000-0000-000000000501" type="ArchetypeType"/>
+    </assignment>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+    <!-- Imported suspended; tools/mpctl.py bootstrap runs them in the right order, then resumes the schedule -->
+    <executionState>suspended</executionState>
+    <schedule>
+        <recurrence>recurring</recurrence>
+        <interval>1800</interval>
+    </schedule>
+    <activity>
+        <work>
+            <reconciliation>
+                <resourceObjects>
+                    <resourceRef oid="65c32387-fcc5-4927-b2db-911036ff3716"/>
+                    <kind>account</kind>
+                    <intent>default</intent>
+                </resourceObjects>
+            </reconciliation>
+        </work>
+    </activity>
+</task>

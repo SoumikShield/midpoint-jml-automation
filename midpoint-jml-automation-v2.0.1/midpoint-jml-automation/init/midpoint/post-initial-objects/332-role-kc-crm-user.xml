@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<role oid="6dd5e34f-2200-48a7-89c3-728f5779cb5e"
+      xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+      xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3">
+    <name>Keycloak: crm-user</name>
+    <description>Customer relationship management: accounts, contacts, opportunities.</description>
+    <displayName>CRM: User</displayName>
+    <assignment>
+        <!-- Application Role archetype (classification only) -->
+        <targetRef oid="67f5d4ac-7fe2-4647-ab25-1e60c87eac15" type="ArchetypeType"/>
+    </assignment>
+    <inducement>
+        <description>SSO account with realm role crm-user</description>
+        <construction>
+            <resourceRef oid="b4b98dcf-ce46-4405-ba33-176e483ca057" type="ResourceType"/>
+            <kind>account</kind>
+            <intent>default</intent>
+            <attribute>
+                <ref>ri:realmRoles</ref>
+                <outbound>
+                    <name>realm-role-crm-user</name>
+                    <strength>strong</strength>
+                    <expression>
+                        <value>crm-user</value>
+                    </expression>
+                </outbound>
+            </attribute>
+        </construction>
+    </inducement>
+    <identifier>crm-user</identifier>
+    <requestable>true</requestable>
+    <riskLevel>low</riskLevel>
+</role>

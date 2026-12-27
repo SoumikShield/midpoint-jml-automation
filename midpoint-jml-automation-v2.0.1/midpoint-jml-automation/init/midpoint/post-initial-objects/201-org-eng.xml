@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org oid="a89ca30a-1c85-5268-9af7-b45a107e01f3"
+     xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
+    <name>Engineering</name>
+    <description>Department ENG. HR department code "ENG" maps here.</description>
+    <displayName>Engineering</displayName>
+    <assignment>
+        <targetRef oid="9da61822-9883-5bd2-957a-91e6406f6fe4" type="ArchetypeType"/>
+    </assignment>
+    <assignment>
+        <!-- parent: GlobalTech Solutions -->
+        <targetRef oid="b998ff13-8902-5f33-ae93-688d31ee2ee0" type="OrgType"/>
+    </assignment>
+    <inducement>
+        <description>Department birthright for every member</description>
+        <targetRef oid="ccd9b9a6-a94e-511d-a065-95462ae1ac56" type="RoleType"/>
+    </inducement>
+    <identifier>ENG</identifier>
+</org>

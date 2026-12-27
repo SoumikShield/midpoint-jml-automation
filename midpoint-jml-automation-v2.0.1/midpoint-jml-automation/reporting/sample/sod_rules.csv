@@ -1,0 +1,5 @@
+rule_name,role_a,role_b,role_a_name,role_b_name
+sod-accountant-vs-finance-manager,ACC,FINMGR,Accountant,Finance Manager
+sod-erp-invoice-vs-payment,erp_ap_clerk,erp_payment_approver,ERP: Accounts Payable Clerk,ERP: Payment Approver
+erp-one-role-per-user-vs-viewer,erp_ap_clerk,erp_viewer,ERP: Accounts Payable Clerk,ERP: Viewer
+erp-one-role-per-user-vs-viewer,erp_payment_approver,erp_viewer,ERP: Payment Approver,ERP: Viewer
