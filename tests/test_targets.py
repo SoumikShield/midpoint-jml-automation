@@ -34,7 +34,7 @@ def psql(sql: str, db: str, user: str | None = None, check: bool = True) -> subp
     cmd = ["psql", "-X", "-q", "-v", "ON_ERROR_STOP=1", "-At", "-F", "|", "-d", db, "-c", sql]
     if user:
         cmd[1:1] = ["-U", user]
-        env = dict(os.environ)
+    env = dict(os.environ)
     if user:  # each restricted role has its own password
         env["PGPASSWORD"] = {"midpoint_connector": "test-connector", "erp_reporting": "test-reporting"}[user]
     res = subprocess.run(cmd, capture_output=True, text=True, env=env)
