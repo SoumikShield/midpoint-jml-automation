@@ -600,9 +600,43 @@ def set_service_passwords() -> None:
     print("> midPoint user secops: password set from .env")
 
 
+def import_missing_objects() -> None:
+    """Imports any shipped archetype or role that the first start did not load, and shows why if it fails."""
+    import re
+
+    folder = Path(__file__).resolve().parent.parent / "init" / "midpoint" / "post-initial-objects"
+    token = base64.b64encode(f"{cfg('MP_ADMIN_USER', 'administrator')}:{cfg('MP_ADMIN_PASSWORD')}".encode()).decode()
+    failed = []
+    # XML files, or the .done names midPoint gives them after importing
+    for f in sorted(folder.glob("0*-archetype-*.xml*")) + sorted(folder.glob("3*-role-*.xml*")):
+        xml = f.read_text(encoding="utf-8")
+        match = re.search(r'<(archetype|role)\s+oid="([0-9a-f-]+)"', xml)
+        if not match:
+            continue
+        collection, oid = match.group(1) + "s", match.group(2)
+        try:
+            rest("GET", f"{collection}/{oid}")
+            continue  # already there
+        except MidPointError as exc:
+            if exc.status != 404:
+                raise
+        req = urllib.request.Request(f"{MP_URL}/ws/rest/{collection}", data=xml.encode(), method="POST")
+        req.add_header("Authorization", f"Basic {token}")
+        req.add_header("Content-Type", "application/xml")
+        req.add_header("Accept", "application/json")
+        try:
+            with urllib.request.urlopen(req, timeout=120):
+                print(f"> imported missing object {f.name}")
+        except urllib.error.HTTPError as exc:
+            print(f"  !! could not import {f.name}: HTTP {exc.code} {exc.read().decode(errors='replace')[:1500]}")
+            failed.append(f.name)
+    if failed:
+        raise SystemExit(f"{len(failed)} objects could not be imported: {', '.join(failed)}")
+
 def bootstrap() -> None:
     wait_for_midpoint()
     set_service_passwords()
+    import_missing_objects()
     for res in ("resource.hr", "resource.ldap", "resource.erp", "resource.keycloak"):
         print(f"> test connection {res}: {test_resource(res)}")
     run_task("roles")      # creates one LDAP group per LDAP Group role

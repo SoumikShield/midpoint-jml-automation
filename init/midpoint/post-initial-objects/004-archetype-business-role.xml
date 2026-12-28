@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Business (job) roles: one per HR job code. They bundle application roles; they have no technical footprint themselves. -->
 <archetype oid="1ce8643f-d86b-5cad-a2a6-d9c211f3c4ea" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
-    <name>Business Role</name>
+    <name>JML Business Role</name>
     <description>Job-based role assigned from the HR job code. Induces the application access the job needs.</description>
     <archetypePolicy>
         <display>

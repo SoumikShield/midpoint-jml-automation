@@ -5,7 +5,7 @@
   classifies them; it adds no access by itself.
 -->
 <archetype oid="67f5d4ac-7fe2-4647-ab25-1e60c87eac15" xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3">
-    <name>Application Role</name>
+    <name>JML Application Role</name>
     <description>Entitlement in a business application (ERP, SSO apps), provisioned through that application's resource.</description>
     <archetypePolicy>
         <display>
