@@ -5,7 +5,7 @@
 # JML Automation with midPoint: GlobalTech Solutions IGA lab
 
 [![CI](https://github.com/SoumikShield/midpoint-jml-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/SoumikShield/midpoint-jml-automation/actions/workflows/ci.yml)
-![midPoint 4.11](https://img.shields.io/badge/midPoint-4.11-1f6feb)
+![midPoint 4.10](https://img.shields.io/badge/midPoint-4.10-1f6feb)
 ![OpenLDAP](https://img.shields.io/badge/OpenLDAP-directory-555)
 ![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-336791)
 ![Keycloak 26](https://img.shields.io/badge/Keycloak-26-4d4d4d)
@@ -42,7 +42,7 @@ target systems themselves.**
 | Area | Skills |
 |---|---|
 | **Identity governance (IGA)** | Joiner / Mover / Leaver lifecycle, RBAC role modelling (birthright, department, job, requestable roles), segregation of duties, access request and two-stage approval, access certification with remediation, reconciliation, orphan and drift handling |
-| **IAM platforms and protocols** | Evolveum midPoint 4.11, LDAP / LDAPS (OpenLDAP), Keycloak SSO (OIDC clients, client-credentials service account, realm roles), mapping of every concept to SailPoint IdentityIQ / Identity Security Cloud |
+| **IAM platforms and protocols** | Evolveum midPoint 4.10, LDAP / LDAPS (OpenLDAP), Keycloak SSO (OIDC clients, client-credentials service account, realm roles), mapping of every concept to SailPoint IdentityIQ / Identity Security Cloud |
 | **Integration** | ConnId connectors (LDAP, DatabaseTable / JDBC, Keycloak REST), Groovy mappings and correlation, PostgreSQL triggers, login roles and GRANT / REVOKE |
 | **Security** | Least-privilege service accounts, generated per-lab secrets, localhost-only ports, LDAPS hardened profile with a lab CA, checksum-pinned downloads, no secrets in git (enforced in CI) |
 | **Engineering and automation** | Python (CLI, access-model test oracle, synthetic data generator, schema-aware linter), pytest, Docker Compose, GitHub Actions (three-stage pipeline with evidence artifacts), Make, Dev Containers |
@@ -67,7 +67,7 @@ the same schema as a live `make export`. Data model, relationships and DAX measu
 ## Overview
 
 **Identity governance and administration (IGA) lab for a fictional 275-person company, GlobalTech Solutions.**
-An HR feed drives Joiner / Mover / Leaver automation in [Evolveum midPoint](https://evolveum.com/midpoint/) 4.11,
+An HR feed drives Joiner / Mover / Leaver automation in [Evolveum midPoint](https://evolveum.com/midpoint/) 4.10,
 which provisions and deprovisions access in **three independent target systems**:
 
 | Target | What it represents | What midPoint manages there |
@@ -115,7 +115,7 @@ Everything runs in Docker, and the tests check the result **in the target system
 ```mermaid
 flowchart LR
     HR[("HR system<br/>hr.csv · 275 workers")]
-    subgraph MP["midPoint 4.11 (IGA engine)"]
+    subgraph MP["midPoint 4.10 (IGA engine)"]
         direction TB
         REC["HR reconciliation<br/>(every 5 min)"]
         ID["Identity<br/>lifecycleState · org · team · job · archetype"]
@@ -329,7 +329,7 @@ docs/img/                           banner and dashboard images used in this REA
 
 | Layer | What it proves | Where it runs |
 |---|---|---|
-| `make lint` | Well-formed objects, unique OIDs, every reference resolves; in CI every element name is checked against the **midPoint 4.11.2 XSDs** | every push |
+| `make lint` | Well-formed objects, unique OIDs, every reference resolves; in CI every element name is checked against the **midPoint 4.10.5 XSDs** | every push |
 | `make test` (49 tests) | HR data is reproducible and consistent (hierarchy, job codes, statuses); the role model gives everyone exactly one valid access set; the Keycloak realm and ERP schema match the midPoint roles; no committed secrets; ports bound to localhost; the reporting sample is current; README links resolve | every push |
 | `tests/test_targets.py` (7 tests) | The ERP trigger really creates, grants, revokes, disables and drops PostgreSQL logins as the restricted connector account, and enforces SoD in the database; the Keycloak client can do exactly what the connector needs and cannot escalate | every push, against real PostgreSQL 17 and Keycloak 26 containers |
 | `make test-e2e` (24 tests) | The full storyline, drift and orphan remediation, approvals routed to the line manager, and **every worker's real state in all three systems equals the access model** | on `main`, weekly and on demand; the JUnit report, final report and reporting export are uploaded as the `e2e-evidence` artifact |

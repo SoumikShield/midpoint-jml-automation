@@ -120,7 +120,7 @@ services:
 
   # One-shot: creates the native repository schema on first start (official Evolveum pattern)
   data_init:
-    image: evolveum/midpoint:${MP_VER:-4.11.2}
+    image: evolveum/midpoint:${MP_VER:-4.10.5}
     command: >
       bash -c "
       cd /opt/midpoint ;
@@ -143,7 +143,7 @@ services:
 
   # ---------------------------------------------------------------- IGA engine
   midpoint_server:
-    image: evolveum/midpoint:${MP_VER:-4.11.2}
+    image: evolveum/midpoint:${MP_VER:-4.10.5}
     command: ["/opt/midpoint/bin/midpoint.sh", "container"]
     depends_on:
       data_init:

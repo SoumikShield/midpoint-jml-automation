@@ -30,7 +30,7 @@ services:
   # One-shot: JVM truststore = JDK public CAs + the lab CA, for midPoint's connectors.
   # (Connectors validate TLS with the JVM default truststore, not with midPoint's own keystore.)
   truststore_init:
-    image: evolveum/midpoint:${MP_VER:-4.11.2}
+    image: evolveum/midpoint:${MP_VER:-4.10.5}
     user: "0"
     entrypoint: ["bash", "-c"]
     command:
