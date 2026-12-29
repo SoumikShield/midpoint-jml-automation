@@ -252,12 +252,13 @@
                 </outbound>
             </attribute>
 
-            <activation>
+                        <activation>
                 <!-- Account status follows the user's effective status (lifecycle aware) -->
                 <administrativeStatus>
                     <outbound/>
                 </administrativeStatus>
                 <!-- De-provisioned accounts are disabled immediately and deleted after 30 days -->
+                <disableInsteadOfDelete/>
                 <delayedDelete>
                     <deleteAfter>P30D</deleteAfter>
                 </delayedDelete>

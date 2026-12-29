@@ -172,10 +172,11 @@
                 </limitations>
             </attribute>
 
-            <activation>
+                        <activation>
                 <administrativeStatus>
                     <outbound/>
                 </administrativeStatus>
+                <disableInsteadOfDelete/>
                 <delayedDelete>
                     <deleteAfter>P30D</deleteAfter>
                 </delayedDelete>
