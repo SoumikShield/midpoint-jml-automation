@@ -91,12 +91,10 @@ Department heads have no `manager_id`; their approvals skip stage 1 and go strai
 ## Leaver
 
 * `status=terminated` → `lifecycleState=archived`. Assignments of an archived focus are **not active**.
-* Every account therefore loses its last justification. With `assignmentPolicyEnforcement=full` and
-  `delayedDelete (P30D)` on all three targets, each account is:
-  1. **disabled immediately**, with all access removed: LDAP group memberships, Keycloak realm roles, and the
-     ERP `app_role` (the PostgreSQL login loses `LOGIN` and its role)
-  2. **deleted 30 days later** by midPoint's trigger scanner. A rehire within the window gets the same
-     account back.
+* Every account therefore loses its last justification (`assignmentPolicyEnforcement=full`).
+  1. **LDAP:** the account is deleted at once, which ends its group memberships.
+  2. **ERP and Keycloak:** the account is **disabled immediately** with its roles removed, and
+     **deleted 30 days later** (`disableInsteadOfDelete` + `delayedDelete P30D`).
 * The identity and its assignment history are retained for audit.
 
 ## Edge cases
@@ -106,7 +104,7 @@ Department heads have no `manager_id`; their approvals skip stage 1 and go strai
 | Username collision | Iteration token: `psharma`, `psharma2`, `psharma3` … (e-mail gets the same suffix) |
 | Surname change | `fullName`, `cn`, `sn` update; username and e-mail don't (weak mappings) |
 | Row disappears from HR | `deleted` → `inactivateFocus`: identity disabled, not deleted, for investigation |
-| Rehire within 30 days | `terminated` → `active`: same identity, same account re-enabled, access recomputed from the new HR data |
+| Rehire within 30 days | `terminated` → `active`: same identity, ERP and Keycloak accounts re-enabled, LDAP account created again, access recomputed from the new HR data |
 | Contractor converts to employee | `worker_type` change swaps the archetype: `contractors` out, `all-staff` in |
 | Department without an Org | Assignment search finds nothing, so no department access (offline tests prevent this in the shipped data) |
 | Manager leaves | The manager's team relation goes inactive with the archive; reports keep their team, approvals for them skip stage 1 and certifications fall back to the default reviewer (shown in the dashboard as a finding) |

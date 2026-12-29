@@ -94,7 +94,7 @@ Everything runs in Docker, and the tests check the result **in the target system
 | **Joiner** | New HR row creates an identity with a unique username and e-mail, a directory account, an SSO account and the access of the job, in all three systems at once |
 | **Mover** | A department, job or manager change swaps old access for new **in one operation** (mapping ranges scoped by assignment subtype), including the ERP database role |
 | **Leave of absence** | `status=leave` suspends the identity: accounts disabled everywhere, access kept for a fast return |
-| **Leaver** | `status=terminated` archives the identity: every account disabled and stripped of access at once (the ERP login loses `LOGIN` and its role), deleted after 30 days |
+| **Leaver** | `status=terminated` archives the identity: the LDAP account is deleted at once; ERP and Keycloak accounts are disabled and stripped of roles, then deleted after 30 days |
 | **Line management** | HR `manager_id` builds individual reporting lines (one *team* Org per manager, created on demand). Approvals and reviews go to the direct line manager |
 | **RBAC role model** | Birthright (worker type), department (Org inducements), 13 job roles, requestable application roles in three systems |
 | **Non-directory provisioning** | DatabaseTable connector to PostgreSQL; a trigger turns each account row into a login role. Keycloak connector for SSO users and realm roles |

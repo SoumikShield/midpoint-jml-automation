@@ -252,16 +252,12 @@
                 </outbound>
             </attribute>
 
-                        <activation>
-                <!-- Account status follows the user's effective status (lifecycle aware) -->
+                                    <activation>
+                <!-- Account status follows the user's effective status (lifecycle aware).
+                     Leavers' directory accounts are deleted at once, which also ends their group access. -->
                 <administrativeStatus>
                     <outbound/>
                 </administrativeStatus>
-                <!-- De-provisioned accounts are disabled immediately and deleted after 30 days -->
-                <disableInsteadOfDelete/>
-                <delayedDelete>
-                    <deleteAfter>P30D</deleteAfter>
-                </delayedDelete>
             </activation>
 
             <credentials>

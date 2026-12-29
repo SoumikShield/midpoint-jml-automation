@@ -118,8 +118,7 @@ Useful slicers on every page: department, worker type, location, system.
 * All three orphan types appear: legacy ERP accounts (including a payment approver), Keycloak test and contractor
   accounts. They are disabled, not deleted, so they stay visible for review.
 * Tom Becker's pre-existing Keycloak account had `hris-admin`; onboarding removed it (a `modify` event).
-* Lucas Moreau left: his accounts remain disabled with no entitlements for 30 days (retention window).
-* Mei Tanaka's report line points to a manager who has left: a governance finding for HR.
+* Lucas Moreau left: his LDAP account is deleted; ERP and Keycloak accounts remain disabled with no roles for 30 days.
 * `sod_violations` is empty while `sod_blocked_requests` is not: the controls are preventive.
 
 ## Live export notes

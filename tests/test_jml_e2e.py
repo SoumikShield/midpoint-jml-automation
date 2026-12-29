@@ -238,9 +238,7 @@ def test_40_leave_of_absence_disables_but_keeps_access():
 def test_41_leaver_is_disabled_and_stripped_of_access_everywhere():
     mpctl.apply_scenario("04-leaver")
     assert user("1004").lifecycle == "archived"
-    acc = mpctl.ldap_account("lmoreau")
-    assert acc is not None, "account is kept (disabled) for the 30-day retention window"
-    assert not acc.enabled and acc.groups == set()
+    assert mpctl.ldap_account("lmoreau") is None, "directory account and group memberships are removed at once"
     erp = mpctl.erp_account("lmoreau")
     assert erp is not None and not erp.enabled and erp.app_role is None
     assert not erp.can_login and erp.granted_roles == set(), "PostgreSQL login role revoked and disabled"
