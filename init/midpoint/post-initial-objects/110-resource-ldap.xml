@@ -10,8 +10,8 @@
   * Memberships are computed by the association below (associationFromLink): an account is a
     member of exactly the groups whose roles the user holds. tolerant=false means memberships
     added directly in LDAP (outside governance) are removed on the next reconciliation.
-  * Leavers: when a user is archived the account loses its last role. It is disabled at once and
-    deleted 30 days later (delayedDelete), which keeps a recovery window for a rehire.
+  * Leavers: the directory account is deleted as soon as the user is archived, which also ends its
+    group memberships. A rehire gets a new directory account.
   * Rogue accounts (in ou=people but not linked to any identity) are deleted on reconciliation.
 -->
 <resource oid="58fc0e13-d326-581c-8dfd-ea1266e24a19"
@@ -253,8 +253,7 @@
             </attribute>
 
                                     <activation>
-                <!-- Account status follows the user's effective status (lifecycle aware).
-                     Leavers' directory accounts are deleted at once, which also ends their group access. -->
+                <!-- Leavers' directory accounts are deleted at once, which ends their group access -->
                 <administrativeStatus>
                     <outbound/>
                 </administrativeStatus>
